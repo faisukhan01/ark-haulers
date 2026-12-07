@@ -63,6 +63,9 @@ const LB_CSS = `
 .lb-navcta{display:flex;align-items:center;gap:14px;flex-shrink:0}
 #lb-root .lb-navlogin{display:inline-flex;align-items:center;height:40px;padding:0 22px;border-radius:999px;background:var(--lb-accent);color:#fff;font-family:var(--font-mono),ui-monospace,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;transition:background-color .25s,transform .25s}
 #lb-root .lb-navlogin:hover{background:var(--lb-accent-deep);transform:translateY(-1px)}
+#lb-root .lb-navpdf{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:border-color .25s,color .25s,background-color .25s,transform .25s}
+#lb-root .lb-navpdf:hover{border-color:var(--lb-accent);color:#fff;background:rgba(242,101,34,.16);transform:translateY(-1px)}
+#lb-root .lb-navpdf svg{width:13px;height:13px;flex-shrink:0}
 .lb-burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);flex-shrink:0}
 .lb-burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--lb-accent);transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
 .lb-burger.lb-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -75,6 +78,9 @@ const LB_CSS = `
   .lb-burger{display:inline-flex}
   .lb-navlogin{height:36px;padding:0 16px;font-size:10.5px}
   #lb-root .lb-navlogin{height:36px;padding:0 16px;font-size:10.5px}
+  #lb-root .lb-navpdf{height:36px;padding:0 12px;font-size:10px;gap:6px}
+  #lb-root .lb-navpdf .lb-navpdf-t{display:none}
+  #lb-root .lb-navpdf{width:44px;padding:0;justify-content:center;height:40px}
 }
 
 /* ---------- mobile menu ---------- */
@@ -1106,6 +1112,19 @@ export function LandingPage() {
           <a href="#contact">Contact</a>
         </nav>
         <div className="lb-navcta">
+          <a
+            className="lb-navpdf lb-ent"
+            href="/Lanebook-PA-Transport-Proposal.pdf"
+            download="Lanebook-Proposal-PA-Transport.pdf"
+            aria-label="Download the Lanebook proposal PDF"
+          >
+            <span className="lb-navpdf-t">Proposal PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
           <button type="button" className="lb-navlogin lb-ent" ref={portalRef} onClick={enterPortal}>
             Portal login
           </button>
@@ -1178,6 +1197,14 @@ export function LandingPage() {
           >
             Portal login
           </button>
+          <a
+            className="lb-pill lb-ghost"
+            href="/Lanebook-PA-Transport-Proposal.pdf"
+            download="Lanebook-Proposal-PA-Transport.pdf"
+            aria-label="Download the Lanebook proposal PDF"
+          >
+            Proposal PDF
+          </a>
           <button
             type="button"
             className="lb-pill lb-ghost"
