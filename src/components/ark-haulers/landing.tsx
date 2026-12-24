@@ -5,18 +5,17 @@
  * Amber/orange palette (accent #f26522, deep #e4520d/#bd440b).
  *
  * Sections: full-bleed daylight truck-highway hero (real drone stock footage
- * of semis on a green highway, not AI) under a fixed glass navbar -> dotted
- * world-map network section (animated hub corridors) -> editorial
+ * of semis on a green highway, not AI) under a fixed glass navbar -> editorial
  * "WE MOVE FREIGHT / WE OWN THE OUTCOME" statement sheet with count-up stats
- * -> scrubbed-video services scene. The hero is a plain in-flow 100svh
- * section: text and video scroll away together, so the frame never goes
- * empty mid-scroll. One rAF loop drives everything.
+ * -> animated book/haul/settle workflow trio -> scrubbed-video services scene.
+ * The hero is a plain in-flow 100svh section: text and video scroll away
+ * together, so the frame never goes empty mid-scroll. One rAF loop drives
+ * everything.
  */
 
 import { useEffect, useRef, useState } from 'react'
 import { ArkHaulersLogo } from '@/components/ark-haulers/brand-logo'
 import { useAppStore } from '@/lib/store/app-store'
-import LAND_DOTS from '../../../public/landdots.json'
 
 // Self-hosted and re-encoded all-intra (every frame a keyframe): scroll-scrubbed
 // seeks resolve in a single frame decode, which is what keeps the services
@@ -208,6 +207,60 @@ const LB_CSS = `
   .lb-statmeta{flex-direction:column;align-items:flex-start;gap:6px}
 }
 
+/* ---------- workflow: book / haul / settle ---------- */
+.lb-wf{position:relative;z-index:3;background:#fff;color:var(--lb-ink);overflow:hidden}
+.lb-wf::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0,rgba(242,101,34,.5) 50%,transparent 100%)}
+.lb-wfin{position:relative;max-width:1440px;margin:0 auto;padding:clamp(72px,8.5vw,118px) clamp(22px,6vw,88px) clamp(76px,8.5vw,120px)}
+.lb-wfbig{margin-top:22px;font-family:var(--font-display),Impact,sans-serif;font-weight:700;font-size:clamp(40px,6vw,92px);line-height:.98;text-transform:uppercase;color:var(--lb-ink)}
+.lb-wfbig span{display:block}
+.lb-wfacc{color:var(--lb-accent)}
+.lb-wflede{margin-top:22px;max-width:620px;font-size:clamp(15px,1.2vw,18px);line-height:1.62;color:var(--lb-muted2)}
+.lb-wfbar{display:block;width:100%;height:8px;margin-top:clamp(34px,4vw,56px)}
+.lb-wfbarline{fill:none;stroke:var(--lb-accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 14;animation:lb-wfbarflow 1.6s linear infinite;opacity:.55}
+@keyframes lb-wfbarflow{to{stroke-dashoffset:-20}}
+.lb-wfrow{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.lb-wfcard{min-width:0}
+.lb-wfstage{position:relative;aspect-ratio:16/9;background:#0d0b08;overflow:hidden}
+.lb-wfstage::after{content:'';position:absolute;inset:10px;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.lb-wfstage svg{position:absolute;inset:0;width:100%;height:100%}
+.lb-wfstep{margin-top:20px;display:flex;align-items:center;gap:12px;font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--lb-muted)}
+.lb-wfstep i{font-style:normal;color:var(--lb-accent-deep)}
+.lb-wfcard h3{margin-top:12px;font-family:var(--font-display),Impact,sans-serif;font-weight:700;font-size:clamp(23px,2vw,30px);line-height:1.05;text-transform:uppercase;color:var(--lb-ink)}
+.lb-wfp{margin-top:12px;font-size:clamp(14.5px,1.05vw,16.5px);line-height:1.62;color:var(--lb-muted2)}
+.lb-wfrail{fill:none;stroke:rgba(255,255,255,.16);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.lb-wfroute{fill:none;stroke:var(--lb-accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:10 8;animation:lb-wfflow 1.5s linear infinite}
+@keyframes lb-wfflow{to{stroke-dashoffset:-18}}
+.lb-wfpin{fill:var(--lb-accent)}
+.lb-wfping{fill:none;stroke:var(--lb-accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:lb-wfping 2.6s cubic-bezier(.3,.6,.4,1) infinite}
+.lb-wfping.p2{animation-delay:1.3s}
+@keyframes lb-wfping{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(2.4);opacity:0}}
+.lb-wfdoc{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.3);stroke-width:1.4}
+.lb-wfdl{stroke:rgba(255,255,255,.35);stroke-width:2.4;stroke-linecap:round;fill:none}
+.lb-wfdl.a{stroke:var(--lb-accent)}
+.lb-wfcheck{fill:none;stroke:var(--lb-accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:lb-wfcheck 3.4s ease infinite}
+@keyframes lb-wfcheck{0%{stroke-dashoffset:26;opacity:0}12%{opacity:1}42%{stroke-dashoffset:0}72%{stroke-dashoffset:0;opacity:1}86%,100%{opacity:0}}
+.lb-wftruck{animation:lb-wfdrive 7.5s linear infinite}
+@keyframes lb-wfdrive{0%{transform:translateX(-140px)}100%{transform:translateX(600px)}}
+.lb-wfride{animation:lb-wfbob .9s ease-in-out infinite}
+@keyframes lb-wfbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.lb-wfwheel{transform-box:fill-box;transform-origin:center;animation:lb-wfspin .8s linear infinite}
+@keyframes lb-wfspin{to{transform:rotate(360deg)}}
+.lb-wfrowl{opacity:0;animation:lb-wfrows 4.8s ease infinite}
+.lb-wfrowl.r2{animation-delay:.4s}
+.lb-wfrowl.r3{animation-delay:.8s}
+@keyframes lb-wfrows{0%{opacity:0;transform:translateX(-16px)}14%{opacity:1;transform:translateX(0)}80%{opacity:1;transform:translateX(0)}92%,100%{opacity:0;transform:translateX(8px)}}
+.lb-wfpaid{opacity:0;transform-box:fill-box;transform-origin:center;animation:lb-wfpaid 4.8s cubic-bezier(.2,.9,.3,1.35) infinite}
+@keyframes lb-wfpaid{0%,56%{opacity:0;transform:scale(1.9) rotate(-16deg)}66%{opacity:1;transform:scale(1) rotate(-9deg)}86%{opacity:1}96%,100%{opacity:0}}
+.lb-wfpaidt{font-family:var(--font-mono),ui-monospace,monospace;font-weight:600;letter-spacing:4px;fill:var(--lb-accent)}
+@media (max-width:1020px){
+  .lb-wfrow{grid-template-columns:1fr;gap:40px}
+  .lb-wfcard{max-width:660px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lb-wfroute,.lb-wfping,.lb-wftruck,.lb-wfride,.lb-wfwheel,.lb-wfbarline{animation:none}
+  .lb-wfcheck,.lb-wfrowl,.lb-wfpaid{animation:none;opacity:1}
+}
+
 /* ---------- services ---------- */
 .lb-track{position:relative;z-index:4;background:#fff}
 .lb-scene{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(#fff 0,#fff var(--scene-line),#111 var(--scene-line),#111 100%)}
@@ -255,43 +308,6 @@ const LB_CSS = `
 .lb-hp .lb-card h3{font-size:calc(30*var(--u)*1px)}
 .lb-hp .lb-card p{font-size:calc(14.5*var(--u)*1px)}
 .lb-hp .lb-readout{left:auto;right:16px;top:auto;bottom:14px;font-size:11px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
-
-/* ---------- network map ---------- */
-.lb-net{position:relative;z-index:3;background:#0b0a08;color:#fff;overflow:hidden}
-.lb-net::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0,rgba(242,101,34,.55) 50%,transparent 100%)}
-.lb-netin{position:relative;max-width:1440px;margin:0 auto;padding:clamp(76px,9vw,124px) clamp(22px,6vw,88px) 0}
-.lb-netbig{margin-top:22px;font-family:var(--font-display),Impact,sans-serif;font-weight:700;font-size:clamp(40px,6.6vw,100px);line-height:.96;letter-spacing:.01em;text-transform:uppercase;color:#fff}
-.lb-netbig .lb-nl{display:block}
-.lb-netbig .lb-nlacc{color:var(--lb-accent)}
-.lb-netlede{margin-top:24px;max-width:600px;font-family:var(--font-body),system-ui,sans-serif;font-size:clamp(15px,1.25vw,18px);line-height:1.62;color:rgba(255,255,255,.66)}
-.lb-netlede b{color:#fff;font-weight:600}
-.lb-netmap{position:relative;max-width:1440px;margin:0 auto;padding:clamp(26px,4vw,54px) clamp(22px,6vw,88px) clamp(56px,6.5vw,96px)}
-.lb-netstage svg{display:block;width:100%;height:auto}
-.lb-netdots{fill:none;stroke:rgba(255,255,255,.3);stroke-width:6.2;stroke-linecap:round}
-.lb-netlat{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1.5;stroke-dasharray:4 14}
-.lb-corridor{fill:none;stroke:var(--lb-accent);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:16 22;animation:lb-lane 2.4s linear infinite;opacity:.92;filter:drop-shadow(0 0 8px rgba(242,101,34,.4))}
-.lb-corridor.c2{animation-delay:-.8s}
-.lb-corridor.c3{animation-delay:-1.6s}
-@keyframes lb-lane{to{stroke-dashoffset:-38}}
-.lb-hubring{fill:none;stroke:var(--lb-accent);stroke-width:2.4;transform-box:fill-box;transform-origin:center;animation:lb-hubpulse 2.8s cubic-bezier(.3,.6,.4,1) infinite}
-@keyframes lb-hubpulse{0%{transform:scale(.35);opacity:.95}72%{transform:scale(2);opacity:0}100%{transform:scale(2);opacity:0}}
-.lb-hubcore{fill:var(--lb-accent)}
-.lb-hubdot{fill:#fff}
-.lb-netcode{font-family:var(--font-mono),ui-monospace,monospace;font-size:56px;letter-spacing:10px;fill:rgba(255,255,255,.88)}
-.lb-netsub{font-family:var(--font-mono),ui-monospace,monospace;font-size:36px;letter-spacing:6px;fill:rgba(255,255,255,.42)}
-.lb-netchips{margin-top:clamp(30px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
-.lb-netchip{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 20px;font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78);background:rgba(255,255,255,.03)}
-.lb-netchip b{color:var(--lb-accent);font-weight:500}
-.lb-netchip i{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--lb-accent);box-shadow:0 0 10px rgba(242,101,34,.8);flex-shrink:0}
-.lb-netchip.lb-dim{border-style:dashed;color:rgba(255,255,255,.5)}
-@media (max-width:640px){
-  .lb-netsub{display:none}
-  .lb-netcode{font-size:84px;letter-spacing:6px}
-  .lb-netchip{width:100%}
-}
-@media (prefers-reduced-motion:reduce){
-  .lb-corridor,.lb-hubring{animation:none}
-}
 
 /* ---------- scene annotations (aesthetic labeling + doodles) ---------- */
 .lb-vfx{position:absolute;z-index:1;pointer-events:none;font-family:var(--font-mono),ui-monospace,monospace;color:var(--lb-ink)}
@@ -444,36 +460,6 @@ const CARDS = [
     title: ['AI', 'DOCUMENT DATA'],
     body: 'Shipment data is extracted from uploaded paperwork automatically, cutting rekeying to zero.',
   },
-]
-
-// ── network map — dotted world + hub corridors ───────────────────────────────
-// landdots.json is a pre-projected dotted world map (x/y grid pairs, north is
-// +y). SVG flips y so north renders up; the Antarctic peninsula fringe
-// (y < -500) is dropped for a cleaner composition. Hub positions were read
-// off the dataset grid: Rotterdam (28,394), Lahore (725,235), Santos
-// (-473,-179). One static <path> carries all ~3.5k dots.
-const MAP_W = 3600
-const MAP_H = 1480
-const MAP_OX = 1790
-const MAP_CY = 860
-const NET_DOTS = (() => {
-  const segs: string[] = []
-  for (let i = 0; i < LAND_DOTS.length; i += 2) {
-    const y = LAND_DOTS[i + 1] as number
-    if (y < -500) continue
-    segs.push(`M${(LAND_DOTS[i] as number) + MAP_OX} ${MAP_CY - y}h.01`)
-  }
-  return segs.join('')
-})()
-const NET_HUBS = [
-  { code: 'LHE', city: 'LAHORE · PK', x: 725 + MAP_OX, y: MAP_CY - 235, lx: 755 + MAP_OX, ly: MAP_CY - 245, anchor: 'start' },
-  { code: 'RTM', city: 'ROTTERDAM · NL', x: 28 + MAP_OX, y: MAP_CY - 394, lx: 8 + MAP_OX, ly: MAP_CY - 420, anchor: 'end' },
-  { code: 'SSZ', city: 'SANTOS · BR', x: -473 + MAP_OX, y: MAP_CY + 179, lx: -493 + MAP_OX, ly: MAP_CY + 155, anchor: 'end' },
-] as const
-const NET_CORRIDORS = [
-  `M${725 + MAP_OX} ${MAP_CY - 235}Q${310 + MAP_OX} ${MAP_CY - 560} ${28 + MAP_OX} ${MAP_CY - 394}`,
-  `M${28 + MAP_OX} ${MAP_CY - 394}Q${-490 + MAP_OX} ${MAP_CY - 160} ${-473 + MAP_OX} ${MAP_CY + 179}`,
-  `M${-473 + MAP_OX} ${MAP_CY + 179}Q${110 + MAP_OX} ${MAP_CY + 290} ${725 + MAP_OX} ${MAP_CY - 235}`,
 ]
 
 const STATS = [
@@ -1367,67 +1353,6 @@ export function LandingPage() {
         </section>
       </div>
 
-      {/* network map — corridors across three continents */}
-      <section className="lb-net" id="network" aria-label="The Ark Haulers network">
-        <div className="lb-netin">
-          <p className="lb-kicker lb-ent lb-fent">Our network</p>
-          <h2 className="lb-netbig">
-            <span className="lb-nl lb-ent lb-fent">BUILT TO HAUL.</span>
-            <span className="lb-nl lb-nlacc lb-ent lb-fent">WIRED TO TRACK.</span>
-          </h2>
-          <p className="lb-netlede lb-ent lb-fent">
-            Three continents on <b>one operating system</b> — lanes quoted in seconds, carriers
-            tendered in clicks, freight GPS-pinged end to end and every hand-off settled on the
-            same record.
-          </p>
-        </div>
-        <div className="lb-netmap">
-          <div className="lb-netstage lb-ent lb-fent" aria-hidden="true">
-            <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="xMidYMid meet" focusable="false">
-              {/* latitude hairlines (equator + tropics) */}
-              <path className="lb-netlat" d={`M40 ${MAP_CY + 20}H${MAP_W - 40}`} />
-              <path className="lb-netlat" d={`M40 ${MAP_CY - 206}H${MAP_W - 40}`} />
-              <path className="lb-netlat" d={`M40 ${MAP_CY + 246}H${MAP_W - 40}`} />
-              {/* dotted landmass — one static path, ~3.5k dots */}
-              <path className="lb-netdots" d={NET_DOTS} />
-              {/* animated corridors */}
-              <path className="lb-corridor" d={NET_CORRIDORS[0]} />
-              <path className="lb-corridor c2" d={NET_CORRIDORS[1]} />
-              <path className="lb-corridor c3" d={NET_CORRIDORS[2]} />
-              {/* hubs */}
-              {NET_HUBS.map((h, i) => (
-                <g key={h.code}>
-                  <circle className="lb-hubring" cx={h.x} cy={h.y} r="30" style={{ animationDelay: `${i * 0.55}s` }} />
-                  <circle className="lb-hubcore" cx={h.x} cy={h.y} r="11" />
-                  <circle className="lb-hubdot" cx={h.x} cy={h.y} r="4.5" />
-                  <text className="lb-netcode" x={h.lx} y={h.ly} textAnchor={h.anchor}>
-                    {h.code}
-                  </text>
-                  <text className="lb-netsub" x={h.lx} y={h.ly + 44} textAnchor={h.anchor}>
-                    {h.city}
-                  </text>
-                </g>
-              ))}
-            </svg>
-          </div>
-          <div className="lb-netchips lb-ent lb-fent">
-            <span className="lb-netchip">
-              <i />
-              <b>LHE → RTM</b>Asia–Europe corridor
-            </span>
-            <span className="lb-netchip">
-              <i />
-              <b>RTM → SSZ</b>Atlantic corridor
-            </span>
-            <span className="lb-netchip">
-              <i />
-              <b>SSZ → LHE</b>Southern corridor
-            </span>
-            <span className="lb-netchip lb-dim">HMAC-signed GPS feed · live</span>
-          </div>
-        </div>
-      </section>
-
       <section className="lb-stats" id="about" aria-label="About Ark Haulers">
         <div className="lb-ab">
           <div className="lb-abwm" aria-hidden="true">
@@ -1471,7 +1396,7 @@ export function LandingPage() {
               </p>
               <div className="lb-links">
                 <a href="#services">Our services</a>
-                <a href="#network">Our network</a>
+                <a href="#workflow">How it works</a>
               </div>
             </div>
           </div>
@@ -1500,6 +1425,130 @@ export function LandingPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* workflow — booking, hauling, accounting on one record */}
+      <section className="lb-wf" id="workflow" aria-label="From booking to accounting">
+        <div className="lb-wfin">
+          <p className="lb-kicker lb-ent lb-fent">One workflow</p>
+          <h2 className="lb-wfbig">
+            <span className="lb-ent lb-fent">BOOKED. HAULED.</span>
+            <span className="lb-wfacc lb-ent lb-fent">SETTLED.</span>
+          </h2>
+          <p className="lb-wflede lb-ent lb-fent">
+            Hauling, booking and accounting run on the same record — quote a lane, dispatch the
+            truck and close the invoice without ever leaving the platform.
+          </p>
+          <svg className="lb-wfbar" viewBox="0 0 1200 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <line className="lb-wfbarline" x1="4" y1="4" x2="1196" y2="4" />
+          </svg>
+          <div className="lb-wfrow">
+            <div className="lb-wfcard lb-ent lb-fent">
+              <div className="lb-wfstage">
+                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                  {/* booking card */}
+                  <rect className="lb-wfdoc" x="150" y="42" width="180" height="112" rx="6" />
+                  <path className="lb-wfdl" d="M170 66h96M170 82h70M170 98h84" />
+                  <path className="lb-wfdl a" d="M170 122h44" strokeWidth="3.4" />
+                  <circle cx="308" cy="132" r="17" fill="#0d0b08" stroke="rgba(242,101,34,.9)" strokeWidth="2" />
+                  <path className="lb-wfcheck" d="M299 132l6.5 6.5L319 125" />
+                  {/* lane */}
+                  <path className="lb-wfrail" d="M36 226C150 176 300 236 444 168" />
+                  <path className="lb-wfroute" d="M36 226C150 176 300 236 444 168" />
+                  <circle className="lb-wfpin" cx="36" cy="226" r="6" />
+                  <circle className="lb-wfping" cx="36" cy="226" r="11" />
+                  <circle className="lb-wfpin" cx="444" cy="168" r="7" />
+                  <circle className="lb-wfping p2" cx="444" cy="168" r="11" />
+                </svg>
+              </div>
+              <p className="lb-wfstep"><i>01</i>Book</p>
+              <h3>Quote and book</h3>
+              <p className="lb-wfp">
+                Instant lane pricing with the truck and pickup window locked in seconds — and every
+                request keeps its full audit trail.
+              </p>
+            </div>
+            <div className="lb-wfcard lb-ent lb-fent">
+              <div className="lb-wfstage">
+                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                  {/* lane */}
+                  <path className="lb-wfrail" d="M16 206H464" />
+                  <path className="lb-wfroute" d="M16 206H464" strokeDasharray="12 10" />
+                  {/* moving rig */}
+                  <g className="lb-wftruck">
+                    <g className="lb-wfride">
+                      <circle className="lb-wfping" cx="52" cy="118" r="10" />
+                      <circle className="lb-wfpin" cx="52" cy="118" r="5" />
+                      <rect x="14" y="140" width="76" height="40" rx="3" fill="#f26522" opacity=".92" />
+                      <path d="M22 148h60M22 156h44" stroke="rgba(13,11,8,.4)" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                      <path
+                        d="M92 180v-18q0-5 5-5h14q10 0 13.5 8.5L128 172v8Z"
+                        fill="#e4520d"
+                        stroke="rgba(13,11,8,.35)"
+                        strokeWidth="1.4"
+                        strokeLinejoin="round"
+                      />
+                      <path d="M99 162h11q6 0 9.4 7.4l.7 1.6H99Z" fill="#fef3ee" opacity=".9" />
+                    </g>
+                    <g className="lb-wfwheel">
+                      <circle cx="34" cy="184" r="7.5" fill="#1c1917" />
+                      <path d="M28.4 184h11.2M34 178.4v11.2" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
+                    </g>
+                    <g className="lb-wfwheel">
+                      <circle cx="110" cy="184" r="7.5" fill="#1c1917" />
+                      <path d="M104.4 184h11.2M110 178.4v11.2" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <p className="lb-wfstep"><i>02</i>Haul</p>
+              <h3>Dispatch and track</h3>
+              <p className="lb-wfp">
+                Carriers run GPS-pinged legs with documents on the record — customers watch every
+                mile as it happens.
+              </p>
+            </div>
+            <div className="lb-wfcard lb-ent lb-fent">
+              <div className="lb-wfstage">
+                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                  {/* invoice */}
+                  <rect className="lb-wfdoc" x="130" y="34" width="220" height="150" rx="6" />
+                  <path className="lb-wfdl a" d="M152 56h56" strokeWidth="3.4" />
+                  <g className="lb-wfrowl">
+                    <path className="lb-wfdl" d="M152 84h92" />
+                    <path className="lb-wfdl" d="M268 84h56" strokeOpacity=".55" />
+                  </g>
+                  <g className="lb-wfrowl r2">
+                    <path className="lb-wfdl" d="M152 104h76" />
+                    <path className="lb-wfdl" d="M268 104h42" strokeOpacity=".55" />
+                  </g>
+                  <g className="lb-wfrowl r3">
+                    <path className="lb-wfdl" d="M152 124h84" />
+                    <path className="lb-wfdl a" d="M268 124h56" strokeWidth="3.2" />
+                  </g>
+                  <path className="lb-wfdl a" d="M152 152h172" strokeWidth="2" strokeOpacity=".7" />
+                  {/* POD chip */}
+                  <rect x="366" y="196" width="82" height="30" rx="15" fill="rgba(242,101,34,.14)" stroke="rgba(242,101,34,.8)" strokeWidth="1.4" />
+                  <path className="lb-wfcheck" d="M380 211l5.5 5.5L395 207" />
+                  <text x="404" y="216" className="lb-wfpaidt" fontSize="11">POD</text>
+                  {/* PAID stamp */}
+                  <g className="lb-wfpaid">
+                    <rect x="236" y="128" width="108" height="44" rx="4" fill="none" stroke="var(--lb-accent)" strokeWidth="3" transform="rotate(-9 290 150)" />
+                    <text x="290" y="157" textAnchor="middle" className="lb-wfpaidt" fontSize="19" transform="rotate(-9 290 150)">
+                      PAID
+                    </text>
+                  </g>
+                </svg>
+              </div>
+              <p className="lb-wfstep"><i>03</i>Settle</p>
+              <h3>Invoice and settle</h3>
+              <p className="lb-wfp">
+                The signed POD lands, the invoice generates itself and settlements reconcile —
+                accounting closes without a spreadsheet.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1768,7 +1817,7 @@ export function LandingPage() {
             <ul className="lb-fl">
               <li><a href="#about">About Ark Haulers</a></li>
               <li><a href="#about">The numbers</a></li>
-              <li><a href="#network">Our network</a></li>
+              <li><a href="#workflow">How it works</a></li>
               <li><button type="button" onClick={enterPortal}>Portal login</button></li>
             </ul>
           </nav>

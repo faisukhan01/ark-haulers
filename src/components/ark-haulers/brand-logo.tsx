@@ -1,18 +1,17 @@
 'use client'
 
 /*
- * Ark Haulers brand mark — a semi rig hauling a branded container down the lane.
+ * Ark Haulers brand mark — a semi rig whose body IS the name.
  *
- * The trailer IS the container: amber box with corrugation ribs, a stencil
- * ARK HAULERS wordmark on the side panel and container door hardware on the
- * right edge — and the live route lane (origin → destination) runs along the
- * bottom rail. One look says "Ark Haulers" even before you read the letters.
+ * No box, no container: the cab hauls the wordmark itself — ARK HAULERS in
+ * stencil display type riding on a low flatbed slab above the chassis, with
+ * a light sweep gliding through the letters. One look says "Ark Haulers"
+ * because that's all the truck is carrying.
  *
  * Pure SVG + CSS keyframes (zero JS per frame, GPU-composited):
  *  - rotating wheel rims + road dashes running under the rig (it drives)
- *  - an animated route lane flowing along the container rail
- *  - speed streaks trailing the trailer
- *  - a sheen sweep across the container (the "video" moment)
+ *  - a sheen sweep through the letterforms (the "video" moment)
+ *  - speed streaks trailing the flatbed
  *  - subtle suspension bob, ground shadow and headlight pulse
  *
  * tone="ink"    → for light backgrounds
@@ -52,7 +51,6 @@ const LOGO_CSS = `
 .lblg-marktxt{font-family:var(--font-display),'Arial Narrow',Impact,sans-serif;font-weight:800}
 .lblg-rim{transform-box:fill-box;transform-origin:center;animation:lblg-spin .8s linear infinite}
 .lblg-road{animation:lblg-road .58s linear infinite}
-.lblg-route{animation:lblg-route .8s linear infinite}
 .lblg-streak{animation:lblg-streak 1.15s cubic-bezier(.3,.6,.4,1) infinite}
 .lblg-streak.s2{animation-delay:.26s}
 .lblg-streak.s3{animation-delay:.52s}
@@ -62,7 +60,6 @@ const LOGO_CSS = `
 .lblg-beam{animation:lblg-beam 1.7s ease-in-out infinite}
 @keyframes lblg-spin{to{transform:rotate(360deg)}}
 @keyframes lblg-road{to{stroke-dashoffset:52}}
-@keyframes lblg-route{to{stroke-dashoffset:-14.8}}
 @keyframes lblg-streak{0%{opacity:0;transform:translateX(9px)}28%{opacity:.8}100%{opacity:0;transform:translateX(-16px)}}
 @keyframes lblg-sweep{0%{transform:translateX(-64px) skewX(-12deg)}52%,100%{transform:translateX(122px) skewX(-12deg)}}
 @keyframes lblg-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.9px)}}
@@ -103,8 +100,13 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           <stop offset="0" stopColor="#f26522" stopOpacity=".3" />
           <stop offset="1" stopColor="#f26522" stopOpacity="0" />
         </radialGradient>
-        <clipPath id={`${uid}clip`}>
-          <rect x="36" y="8" width="84" height="38" rx="4" />
+        <clipPath id={`${uid}txt`}>
+          <text className="lblg-marktxt" x="79" y="23" textAnchor="middle" fontSize="15" letterSpacing="2">
+            ARK
+          </text>
+          <text className="lblg-marktxt" x="79" y="37.5" textAnchor="middle" fontSize="14.2" letterSpacing="1.1">
+            HAULERS
+          </text>
         </clipPath>
       </defs>
 
@@ -118,54 +120,20 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
       <ellipse className="lblg-shadow" cx="99" cy="58" rx="60" ry="2.6" fill="#1c1917" opacity=".4" />
 
       <g className="lblg-truck">
-        {/* trailer — the "container": amber box, corrugation ribs, stencil wordmark,
-            door hardware on the right, live route lane along the bottom rail */}
-        <rect x="36" y="8" width="84" height="38" rx="4" fill={`url(#${uid}tr)`} stroke="#bd440b" strokeWidth="1" />
-        <g clipPath={`url(#${uid}clip)`}>
-          {/* corrugation ribs */}
-          <path
-            d="M44 8v38M52 8v38M60 8v38M68 8v38M76 8v38M84 8v38M92 8v38M100 8v38M108 8v38"
-            stroke="#832f08"
-            strokeOpacity=".16"
-            strokeWidth="1.6"
-            fill="none"
-          />
-          {/* stencil wordmark on the side panel */}
-          <text className="lblg-marktxt" x="76" y="23.5" textAnchor="middle" fill="#ffffff" fontSize="12.5" letterSpacing="1.4">
-            ARK
-          </text>
-          <text className="lblg-marktxt" x="76" y="35.5" textAnchor="middle" fill="#ffffff" fontSize="12.5" letterSpacing=".9">
-            HAULERS
-          </text>
-          {/* door seam + hinges (right edge) */}
-          <line x1="114" y1="8" x2="114" y2="46" stroke="#832f08" strokeOpacity=".5" strokeWidth="1.3" />
-          <path
-            d="M116.2 14h2.6M116.2 22h2.6M116.2 30h2.6M116.2 38h2.6"
-            stroke="#832f08"
-            strokeOpacity=".45"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            fill="none"
-          />
-          {/* sheen sweep */}
-          <rect className="lblg-sweep" x="58" y="2" width="28" height="52" fill={`url(#${uid}sheen)`} />
+        {/* no box body — the wordmark IS the body: ARK HAULERS in stencil type
+            riding a low flatbed slab above the chassis, sheen through letters */}
+        <text className="lblg-marktxt" x="79" y="23" textAnchor="middle" fill={`url(#${uid}tr)`} fontSize="15" letterSpacing="2">
+          ARK
+        </text>
+        <text className="lblg-marktxt" x="79" y="37.5" textAnchor="middle" fill={`url(#${uid}tr)`} fontSize="14.2" letterSpacing="1.1">
+          HAULERS
+        </text>
+        {/* sheen sweep through the letterforms */}
+        <g clipPath={`url(#${uid}txt)`}>
+          <rect className="lblg-sweep" x="40" y="6" width="26" height="40" fill={`url(#${uid}sheen)`} />
         </g>
-        {/* route lane: origin dot -> flowing dashes -> destination marker */}
-        <line
-          className="lblg-route"
-          x1="52"
-          y1="41"
-          x2="102"
-          y2="41"
-          stroke="#ffffff"
-          strokeWidth="1.7"
-          strokeDasharray="4.2 3.2"
-          strokeLinecap="round"
-          opacity=".92"
-        />
-        <circle cx="46" cy="41" r="2.6" fill="#ffffff" opacity=".95" />
-        <circle cx="108" cy="41" r="3.2" fill="#ffffff" />
-        <circle cx="108" cy="41" r="1.4" fill="#e4520d" />
+        {/* low flatbed slab the name rides on */}
+        <rect x="38" y="40.5" width="82" height="5.5" rx="2.4" fill={`url(#${uid}cab)`} stroke="#9b3809" strokeWidth=".8" />
 
         {/* chassis */}
         <line x1="44" y1="46.4" x2="160" y2="46.4" stroke="#292524" strokeWidth="3.2" strokeLinecap="round" />
@@ -265,7 +233,7 @@ export const ArkHaulersLogo = memo(function ArkHaulersLogo({
       </span>
       {word && (
         <span className="lblg-word" style={{ fontSize: wordSize }} aria-hidden="true">
-          LANE<span className="lblg-w2">BOOK</span>
+          ARK<span className="lblg-w2"> HAULERS</span>
         </span>
       )}
     </span>
