@@ -3,7 +3,7 @@ import { after } from 'next/server'
 import type { Job } from '@prisma/client'
 
 /**
- * Lanebook In-House Workflow Engine
+ * Ark Haulers In-House Workflow Engine
  * ─────────────────────────────────
  * A durable, transactional job queue built directly on PostgreSQL.
  *
@@ -19,7 +19,7 @@ const MAX_DELAY_MS = 60_000
 /** Jobs stuck in PROCESSING longer than this are reclaimed (worker died — e.g. a frozen serverless function). */
 const STALE_PROCESSING_MS = 5 * 60_000
 
-const globalForKick = globalThis as unknown as { __lanebookEngineKick?: Promise<void> }
+const globalForKick = globalThis as unknown as { __arkHaulersEngineKick?: Promise<void> }
 
 export type JobHandler = (payload: Record<string, unknown>, job: Job) => Promise<void>
 
@@ -141,7 +141,7 @@ async function processJobBatch(limit: number): Promise<{ processed: number; fail
         },
       })
       if (exhausted) {
-        console.error(`[lanebook:engine] job ${job.id} (${job.type}) dead-lettered after ${job.attempts} attempts: ${message}`)
+        console.error(`[ark-haulers:engine] job ${job.id} (${job.type}) dead-lettered after ${job.attempts} attempts: ${message}`)
       }
       failed++
     }
@@ -189,18 +189,18 @@ export async function processOutbox(limit = 50) {
  * plus the periodic tick take over.
  */
 export function kickEngine() {
-  if (globalForKick.__lanebookEngineKick) return
+  if (globalForKick.__arkHaulersEngineKick) return
   const run = (async () => {
     try {
       await processOutbox()
       await processJobs()
     } catch (error) {
-      console.error('[lanebook:engine] kick failed', error)
+      console.error('[ark-haulers:engine] kick failed', error)
     } finally {
-      globalForKick.__lanebookEngineKick = undefined
+      globalForKick.__arkHaulersEngineKick = undefined
     }
   })()
-  globalForKick.__lanebookEngineKick = run
+  globalForKick.__arkHaulersEngineKick = run
   try {
     after(() => run)
   } catch {

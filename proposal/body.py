@@ -1,4 +1,4 @@
-"""Lanebook TMS - Proposal body PDF (ReportLab, Report brief).
+"""Ark Haulers TMS - Proposal body PDF (ReportLab, Report brief).
 
 Cover is generated separately via HTML/Playwright (Template 01) and merged
 as page 0 by merge.py. No TOC -> SimpleDocTemplate + build().
@@ -161,7 +161,7 @@ def page_decor(canv, doc):
     canv.setFont('FreeSerif', 7.5)
     canv.setFillColor(TEXT_MUTED)
     canv.drawString(MARGIN, PAGE_H - 0.58 * inch,
-                    'LANEBOOK TMS  -  OPERATIONS PLATFORM PROPOSAL FOR PA TRANSPORT LLC')
+                    'ARK HAULERS TMS  -  OPERATIONS PLATFORM PROPOSAL FOR PA TRANSPORT LLC')
     canv.setStrokeColor(ACCENT)
     canv.setLineWidth(1.3)
     canv.line(MARGIN, PAGE_H - 0.66 * inch, PAGE_W - MARGIN, PAGE_H - 0.66 * inch)
@@ -181,11 +181,11 @@ story = []
 
 # ══ 1. Executive Summary ══
 story += section(1, 'Executive Summary',
-    'Lanebook is a web-based transport management system (TMS) built for carriers and '
+    'Ark Haulers is a web-based transport management system (TMS) built for carriers and '
     'logistics operators like PA Transport LLC. Today your digital front door - the '
     '"Order a transport" button on patransportca.com - ends at a contact form, while '
     'quoting, pricing, dispatch, tracking, paperwork and carrier payments run on phone '
-    'calls, texts and spreadsheets. Lanebook replaces that with one auditable platform '
+    'calls, texts and spreadsheets. Ark Haulers replaces that with one auditable platform '
     'that covers the full life of a load: quote, price, book, tender, live GPS tracking, '
     'proof of delivery and carrier settlement. The platform is live in production today, '
     'not a concept - and it can be demonstrated to your team on request.')
@@ -208,7 +208,7 @@ stats.setStyle(TableStyle([
 story.append(stats)
 story.append(Spacer(1, 14))
 story.append(Paragraph(
-    'This proposal maps Lanebook to both of your business lines - the employee-owned PA '
+    'This proposal maps Ark Haulers to both of your business lines - the employee-owned PA '
     'Transport fleet and the PA Logistics SVC carrier network - and lays out a phased '
     'plan to go live in weeks. Everything described here is working software that your '
     'team can try today.', body))
@@ -228,11 +228,11 @@ story.append(Paragraph(
     'as DHL-class shippers, increasingly ask for self-service tracking that a contact '
     'form cannot provide. Carrier partner onboarding - authority, insurance and W-9 '
     'verification - is tracked manually, and insurance expirations can slip. Each of '
-    'these is a proven Lanebook workflow, mapped one-to-one in the next section.', body))
+    'these is a proven Ark Haulers workflow, mapped one-to-one in the next section.', body))
 
-# ══ 3. How Lanebook Maps to Your Business ══
-story += section(3, 'How Lanebook Maps to Your Business',
-    'Every row below pairs a workflow PA Transport runs today with the Lanebook '
+# ══ 3. How Ark Haulers Maps to Your Business ══
+story += section(3, 'How Ark Haulers Maps to Your Business',
+    'Every row below pairs a workflow PA Transport runs today with the Ark Haulers '
     'capability that replaces it. Nothing on the right side is roadmap aspiration - '
     'these are production features in the live platform.')
 rows = [
@@ -260,10 +260,10 @@ rows = [
      'method and reference - a clean payout ledger per carrier partner.'),
     ('One-off integration requests',
      'Signed outbound webhooks for tracking and status events, ready for partners who '
-     'want Lanebook data pushed straight into their own systems.'),
+     'want Ark Haulers data pushed straight into their own systems.'),
 ]
 table_data = [[Paragraph('<b>Your workflow today</b>', th),
-               Paragraph('<b>Lanebook capability</b>', th)]]
+               Paragraph('<b>Ark Haulers capability</b>', th)]]
 for left, right in rows:
     table_data.append([Paragraph(f'<b>{left}</b>', td_b), Paragraph(right, td)])
 
@@ -288,7 +288,7 @@ mapping_table.setStyle(TableStyle([
 story.append(Spacer(1, 8))
 story.append(mapping_table)
 story.append(Spacer(1, 6))
-story.append(Paragraph('Table 1: Lanebook capabilities mapped to PA Transport workflows', caption))
+story.append(Paragraph('Table 1: Ark Haulers capabilities mapped to PA Transport workflows', caption))
 story.append(Spacer(1, 16))
 
 # ══ 4. Platform Fit ══
@@ -345,7 +345,7 @@ story.extend(safe_keep_together([
 
 # ══ 6. Next Step - Live Demo ══
 story += section(6, 'Next Step: See It Live',
-    'The fastest way to evaluate Lanebook is to see it with your own freight on the '
+    'The fastest way to evaluate Ark Haulers is to see it with your own freight on the '
     'screen. The platform is live today - not a slide deck - and I am available to '
     'walk you and your team through it personally. In a 30-minute session we will '
     'submit a quote as your customer, price and book it in the ops desk, tender it to '
@@ -380,10 +380,10 @@ doc = SimpleDocTemplate(
     'body.pdf', pagesize=A4,
     leftMargin=MARGIN, rightMargin=MARGIN,
     topMargin=TOP_MARGIN, bottomMargin=BOTTOM_MARGIN,
-    title='Lanebook TMS - Operations Platform Proposal for PA Transport LLC',
+    title='Ark Haulers TMS - Operations Platform Proposal for PA Transport LLC',
     author='Faisal Arslan Khan',
     creator='Z.ai',
-    subject='Business proposal: Lanebook TMS adoption for PA Transport LLC and PA Logistics SVC',
+    subject='Business proposal: Ark Haulers TMS adoption for PA Transport LLC and PA Logistics SVC',
 )
 doc.build(story, onFirstPage=page_decor, onLaterPages=page_decor)
 print('body.pdf built')

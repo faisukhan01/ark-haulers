@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* LaneBook brand scale — anchored EXACTLY at #F26522 (sampled from reference) */
+/* Ark Haulers brand scale — anchored EXACTLY at #F26522 (sampled from reference) */
 @theme {
   --color-brand-50: #fef3ee;
   --color-brand-100: #fde3d8;
@@ -137,7 +137,7 @@
 }
 
 /* ══════════════════════════════════════════════════════════════
-   Lanebook portal chrome — entrance motion, panels, nav, polish
+   Ark Haulers portal chrome — entrance motion, panels, nav, polish
    ══════════════════════════════════════════════════════════════ */
 
 @keyframes lb-rise {

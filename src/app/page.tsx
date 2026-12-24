@@ -1,21 +1,21 @@
 'use client'
 
-import { AdminCarriers } from '@/components/lanebook/admin-carriers'
-import { AdminExtractions, AdminOverview, AdminQuoteQueue, AdminShipments } from '@/components/lanebook/admin-portal'
-import { AdminWebhooks } from '@/components/lanebook/admin-webhooks'
-import { AppShell } from '@/components/lanebook/app-shell'
-import { CarrierApplyView } from '@/components/lanebook/carrier-apply'
-import { CarrierDocuments, CarrierLoads, CarrierRateInbox } from '@/components/lanebook/carrier-portal'
-import { AdminSettlements, CarrierSettlements } from '@/components/lanebook/settlements'
+import { AdminCarriers } from '@/components/ark-haulers/admin-carriers'
+import { AdminExtractions, AdminOverview, AdminQuoteQueue, AdminShipments } from '@/components/ark-haulers/admin-portal'
+import { AdminWebhooks } from '@/components/ark-haulers/admin-webhooks'
+import { AppShell } from '@/components/ark-haulers/app-shell'
+import { CarrierApplyView } from '@/components/ark-haulers/carrier-apply'
+import { CarrierDocuments, CarrierLoads, CarrierRateInbox } from '@/components/ark-haulers/carrier-portal'
+import { AdminSettlements, CarrierSettlements } from '@/components/ark-haulers/settlements'
 import {
   CustomerDashboard,
   CustomerNewQuote,
   CustomerQuotes,
   CustomerShipments,
   ShipmentDetailView,
-} from '@/components/lanebook/customer-portal'
-import { LandingPage } from '@/components/lanebook/landing'
-import { LoginView } from '@/components/lanebook/login-view'
+} from '@/components/ark-haulers/customer-portal'
+import { LandingPage } from '@/components/ark-haulers/landing'
+import { LoginView } from '@/components/ark-haulers/login-view'
 import { api, type SessionUser } from '@/lib/api-client'
 import { HOME_PAGE, useAppStore } from '@/lib/store/app-store'
 import { Toaster } from '@/components/ui/sonner'
@@ -127,7 +127,7 @@ function SessionGate() {
       <div className="flex min-h-screen items-center justify-center bg-stone-100">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
-          <p className="text-sm text-stone-500">Loading Lanebook…</p>
+          <p className="text-sm text-stone-500">Loading Ark Haulers…</p>
         </div>
       </div>
     )

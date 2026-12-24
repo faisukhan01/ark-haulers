@@ -1,7 +1,7 @@
 'use client'
 
 /*
- * LaneBook carrier application — haul with Lanebook.
+ * Ark Haulers carrier application — haul with Ark Haulers.
  *
  * Same premium editorial language as the sign-in sheet: warm paper,
  * hairline frame with registration marks, Barlow Condensed display type,
@@ -15,7 +15,7 @@ import { useAppStore } from '@/lib/store/app-store'
 import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { ArrowRight, CheckCircle2, FileUp, Loader2 } from 'lucide-react'
-import { LaneBookLogo } from '@/components/lanebook/brand-logo'
+import { ArkHaulersLogo } from '@/components/ark-haulers/brand-logo'
 import { useRef, useState } from 'react'
 
 const DOC_FIELDS = [
@@ -238,7 +238,7 @@ export function CarrierApplyView() {
           HAUL
         </div>
         <header className="lba-head">
-          <LaneBookLogo height={44} tone="ink" />
+          <ArkHaulersLogo height={44} tone="ink" />
         </header>
         <main className="lba-main lba-done" aria-label="Application received">
           <section className="lba-panel" style={{ maxWidth: 520 }} aria-label="Application status">
@@ -246,7 +246,7 @@ export function CarrierApplyView() {
               <CheckCircle2 aria-hidden="true" />
             </div>
             <p className="lba-pk" style={{ marginTop: 18 }}>
-              <b>Lanebook</b> Carrier network
+              <b>Ark Haulers</b> Carrier network
             </p>
             <h2 className="lba-title">
               Received<span className="lba-acc">.</span>
@@ -295,7 +295,7 @@ export function CarrierApplyView() {
 
       {/* chrome */}
       <header className="lba-head lba-ent" style={{ animationDelay: '0.05s' }}>
-        <LaneBookLogo height={44} tone="ink" />
+        <ArkHaulersLogo height={44} tone="ink" />
         <button type="button" className="lba-back" onClick={() => navigate('dashboard')}>
           <span aria-hidden="true">&larr;</span> Back to sign in
         </button>
@@ -312,7 +312,7 @@ export function CarrierApplyView() {
               Haul with
             </span>
             <span className="lba-acc lba-ent" style={{ animationDelay: '0.26s' }}>
-              Lanebook.
+              Ark Haulers.
             </span>
           </h1>
           <div className="lba-rule" aria-hidden="true" />
@@ -340,7 +340,7 @@ export function CarrierApplyView() {
         {/* panel */}
         <section className="lba-panel" aria-label="Carrier application form">
           <p className="lba-pk">
-            <b>Lanebook</b> Carrier onboarding
+            <b>Ark Haulers</b> Carrier onboarding
           </p>
           <h2 className="lba-title">
             Apply now<span className="lba-acc">.</span>
@@ -503,7 +503,7 @@ export function CarrierApplyView() {
 
       {/* footer strip */}
       <footer className="lba-foot lba-ent" style={{ animationDelay: '0.62s' }}>
-        <span>&copy; 2025 Lanebook Freight Systems</span>
+        <span>&copy; 2025 Ark Haulers Freight Systems</span>
         <span>One approval · Every lane</span>
       </footer>
     </div>

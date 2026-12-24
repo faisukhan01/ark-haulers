@@ -7,7 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { EmptyState, PageHeader, StatCard, fmtDateTime } from '@/components/lanebook/shared'
+import { EmptyState, PageHeader, StatCard, fmtDateTime } from '@/components/ark-haulers/shared'
 import { api, ApiClientError } from '@/lib/api-client'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -120,7 +120,7 @@ function EndpointDeliveries({ endpointId }: { endpointId: string }) {
   }
 
   return (
-    <div className="max-h-96 space-y-2 overflow-y-auto pr-1 lanebook-scroll">
+    <div className="max-h-96 space-y-2 overflow-y-auto pr-1 ark-haulers-scroll">
       {rows.map((d) => {
         const data = (d.payload?.data ?? {}) as Record<string, unknown>
         return (
@@ -244,7 +244,7 @@ export function AdminWebhooks() {
         <EmptyState
           icon={Inbox}
           title="No webhook endpoints yet"
-          description="Subscribe customer or partner systems to Lanebook events — every delivery is HMAC-signed and retried automatically."
+          description="Subscribe customer or partner systems to Ark Haulers events — every delivery is HMAC-signed and retried automatically."
           action={<Button onClick={() => setCreateOpen(true)}>Create your first endpoint</Button>}
         />
       ) : (
@@ -321,7 +321,7 @@ export function AdminWebhooks() {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="wh-url">Endpoint URL</Label>
-              <Input id="wh-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://customer.example.com/hooks/lanebook" />
+              <Input id="wh-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://customer.example.com/hooks/ark-haulers" />
             </div>
             <div className="space-y-2">
               <Label>Subscribed events</Label>
@@ -358,7 +358,7 @@ export function AdminWebhooks() {
               <ShieldCheck className="h-5 w-5 text-brand-600" /> Signing secret — copy it now
             </DialogTitle>
             <DialogDescription>
-              This secret signs every delivery to “{createdSecret?.label}” with <code className="font-mono">X-Lanebook-Signature</code>.
+              This secret signs every delivery to “{createdSecret?.label}” with <code className="font-mono">X-ArkHaulers-Signature</code>.
               It will not be shown again.
             </DialogDescription>
           </DialogHeader>

@@ -20,7 +20,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Banknote, Bell, Boxes, FileText, LayoutDashboard, Loader2, LogOut, Mail, MapPinned, Menu, PlusCircle, Radio, ScanText, ScrollText, Truck } from 'lucide-react'
 import { toast } from 'sonner'
 import type { LucideIcon } from 'lucide-react'
-import { LaneBookLogo } from '@/components/lanebook/brand-logo'
+import { ArkHaulersLogo } from '@/components/ark-haulers/brand-logo'
 import { cn } from '@/lib/utils'
 import { useState } from 'react'
 
@@ -146,7 +146,7 @@ function BrandBlock() {
   return (
     <div className="relative flex items-center justify-center px-4 pb-5 pt-6">
       <div className="flex h-14 items-center justify-center">
-        <LaneBookLogo height={44} tone="ink" wordFont="sans" animated />
+        <ArkHaulersLogo height={44} tone="ink" wordFont="sans" animated />
       </div>
     </div>
   )
@@ -201,7 +201,7 @@ function SidebarFooter() {
       <div className="rounded-xl border border-stone-200/80 bg-gradient-to-br from-stone-50 to-brand-50/50 px-3.5 py-3">
         <p className="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700">
           <Truck className="h-3 w-3 text-brand-600" />
-          Lanebook TMS · v0.1.0
+          Ark Haulers TMS · v0.1.0
         </p>
         <p className="mt-1 text-[10px] leading-relaxed text-stone-400">Auditable freight operations</p>
       </div>
@@ -295,7 +295,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </SheetContent>
             </Sheet>
             <div className="md:hidden">
-              <LaneBookLogo height={24} tone="ink" wordFont="sans" animated word={false} />
+              <ArkHaulersLogo height={24} tone="ink" wordFont="sans" animated word={false} />
             </div>
             <div className="hidden items-center gap-2.5 md:flex">
               <span className="h-5 w-1 rounded-full bg-gradient-to-b from-brand-400 to-brand-600" aria-hidden="true" />

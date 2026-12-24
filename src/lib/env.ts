@@ -30,11 +30,11 @@ function parseEnvFile(filePath: string): Record<string, string> {
   return vars
 }
 
-const globalForEnv = globalThis as unknown as { __lanebookEnvReady?: boolean }
+const globalForEnv = globalThis as unknown as { __arkHaulersEnvReady?: boolean }
 
 export function ensureDatabaseEnv() {
-  if (globalForEnv.__lanebookEnvReady) return
-  globalForEnv.__lanebookEnvReady = true
+  if (globalForEnv.__arkHaulersEnvReady) return
+  globalForEnv.__arkHaulersEnvReady = true
 
   const current = process.env.DATABASE_URL ?? ''
   const looksLikeForeignDefault = current.startsWith('file:') || current.length === 0
@@ -46,7 +46,7 @@ export function ensureDatabaseEnv() {
         if (fileVars[key]) process.env[key] = fileVars[key]
       }
     } catch {
-      console.warn('[lanebook:env] could not read .env for runtime bootstrap; relying on process env')
+      console.warn('[ark-haulers:env] could not read .env for runtime bootstrap; relying on process env')
     }
   }
 }

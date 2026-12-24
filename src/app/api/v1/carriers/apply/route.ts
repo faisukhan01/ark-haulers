@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       throw ApiError.conflict(
         existing.status === 'REJECTED'
           ? 'An application with this MC number was previously declined — contact ops support'
-          : 'A carrier with this MC number already exists in Lanebook',
+          : 'A carrier with this MC number already exists in Ark Haulers',
       )
     }
 

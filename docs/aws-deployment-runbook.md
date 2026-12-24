@@ -1,6 +1,6 @@
-# Lanebook TMS — AWS Deployment Runbook
+# Ark Haulers TMS — AWS Deployment Runbook
 
-Audience: the person deploying Lanebook TMS to AWS. Current production runs on
+Audience: the person deploying Ark Haulers TMS to AWS. Current production runs on
 **Vercel + Neon** (the $0-cost path); this runbook covers the self-managed AWS
 path for portfolios, clients who require AWS, or scale-out.
 
@@ -60,7 +60,7 @@ zero cluster management.
 ```bash
 AWS_REGION=us-east-1
 AWS_ACCOUNT_ID=123456789012
-REPO=lanebook-tms
+REPO=ark-haulers-tms
 
 aws ecr create-repository --repository-name $REPO --region $AWS_REGION
 aws ecr get-login-password --region $AWS_REGION \
@@ -76,7 +76,7 @@ docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$REPO:latest
 ```bash
 for KEY in DATABASE_URL DIRECT_URL JWT_SECRET WEBHOOK_SIGNING_SECRET AI_API_KEY; do
   aws ssm put-parameter \
-    --name "/lanebook/prod/$KEY" \
+    --name "/ark-haulers/prod/$KEY" \
     --type SecureString \
     --value "REPLACE_ME" \
     --region $AWS_REGION
@@ -84,7 +84,7 @@ done
 ```
 
 (Or use Secrets Manager; App Runner references Secrets Manager ARNs directly,
-SSM via a service role with `ssm:GetParameters` on `/lanebook/prod/*`.)
+SSM via a service role with `ssm:GetParameters` on `/ark-haulers/prod/*`.)
 
 ### 2.3 Create the service
 
@@ -102,10 +102,10 @@ CLI equivalent:
 
 ```bash
 aws apprunner create-service \
-  --service-name lanebook-tms \
+  --service-name ark-haulers-tms \
   --source-configuration '{
     "ImageRepository": {
-      "ImageIdentifier": "'$AWS_ACCOUNT_ID'.dkr.ecr.'$AWS_REGION'.amazonaws.com/lanebook-tms:latest",
+      "ImageIdentifier": "'$AWS_ACCOUNT_ID'.dkr.ecr.'$AWS_REGION'.amazonaws.com/ark-haulers-tms:latest",
       "ImageRepositoryType": "ECR",
       "ImageConfiguration": {
         "Port": "3000",
@@ -119,7 +119,7 @@ aws apprunner create-service \
   --instance-configuration '{
     "Cpu": "0.25 vCPU",
     "Memory": "0.5 GB",
-    "InstanceRoleArn": "arn:aws:iam::'$AWS_ACCOUNT_ID':role/lanebook-apprunner-role"
+    "InstanceRoleArn": "arn:aws:iam::'$AWS_ACCOUNT_ID':role/ark-haulers-apprunner-role"
   }' \
   --health-check-configuration '{"Protocol":"HTTP","Path":"/api","Interval":10,"Timeout":5,"HealthyThreshold":1,"UnhealthyThreshold":5}'
 ```
@@ -146,13 +146,13 @@ every release.
 
 Use when you need autoscaling, blue/green deploys, or everything-in-AWS.
 
-1. **Cluster:** ECS → Create cluster → Fargate (`lanebook-prod`).
+1. **Cluster:** ECS → Create cluster → Fargate (`ark-haulers-prod`).
 2. **Task definition** (awsvpc network mode):
    - Container: image from ECR, port 3000.
    - Secrets: `secrets` array mapping SSM ARNs → env var names.
-   - Task role: `ssm:GetParameters` on `/lanebook/prod/*`.
+   - Task role: `ssm:GetParameters` on `/ark-haulers/prod/*`.
    - Health check: container-level (`/api`) + ALB target group on `/api`.
-   - Log driver: `awslogs` → CloudWatch group `/lanebook/app`.
+   - Log driver: `awslogs` → CloudWatch group `/ark-haulers/app`.
 3. **ALB:** internet-facing, HTTPS:443 with an **ACM certificate** (DNS
    validated), target group HTTP:3000, health check path `/api`.
 4. **Service:** desired count 2 (workflow engine is SKIP-LOCKED — safe),
@@ -178,7 +178,7 @@ JWT_SECRET=$(openssl rand -base64 32) WEBHOOK_SIGNING_SECRET=$(openssl rand -bas
 
 - Put **Caddy** or an ALB in front for TLS; open security-group 80/443 only.
 - DB lives in the compose volume — add nightly `pg_dump` to S3 via cron:
-  `pg_dump ... | aws s3 cp - s3://lanebook-backups/$(date +%F).sql`.
+  `pg_dump ... | aws s3 cp - s3://ark-haulers-backups/$(date +%F).sql`.
 - Migrations run automatically (`migrate` service) on every `up`.
 
 ---
@@ -230,7 +230,7 @@ No paid Z.AI balance is required; the Z.AI vars are an optional fallback.
 
 ## 8. Operations
 
-- **Logs:** CloudWatch `/lanebook/app` (App Runner: built-in console/CLI).
+- **Logs:** CloudWatch `/ark-haulers/app` (App Runner: built-in console/CLI).
 - **Dead-letter handling:** `Job` table rows with `status=DEAD` — inspect
   `lastError`, fix cause, `UPDATE "Job" SET status='QUEUED' WHERE id=...`.
 - **Rollback (App Runner):** redeploy previous ECR image tag — keep `:vN`

@@ -10,7 +10,7 @@ export class ApiClientError extends Error {
 }
 
 /**
- * Typed fetch wrapper for the Lanebook REST API.
+ * Typed fetch wrapper for the Ark Haulers REST API.
  * Unwraps the { data, meta } envelope and normalizes errors.
  *
  * `port` targets a local mini-service through the dev gateway

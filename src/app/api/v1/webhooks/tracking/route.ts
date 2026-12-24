@@ -8,8 +8,8 @@ import { trackingIngestSchema } from '@/lib/domain/schemas'
  * POST /api/v1/webhooks/tracking — public GPS ingest endpoint.
  *
  * Transport security (no session auth — this is the device-gateway contract):
- *   - HMAC-SHA256 over "<timestamp>.<rawBody>" in X-Lanebook-Signature
- *   - timestamp bound via X-Lanebook-Timestamp (±5 min replay window)
+ *   - HMAC-SHA256 over "<timestamp>.<rawBody>" in X-ArkHaulers-Signature
+ *   - timestamp bound via X-ArkHaulers-Timestamp (±5 min replay window)
  *   - idempotency by device eventId; per-shipment seq when provided
  *
  * Always answers 200 with a per-event report (except auth/validation

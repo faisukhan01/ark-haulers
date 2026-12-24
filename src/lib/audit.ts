@@ -27,6 +27,6 @@ export async function audit(params: {
       },
     })
   } catch (error) {
-    console.error('[lanebook:audit] failed to persist audit entry', error)
+    console.error('[ark-haulers:audit] failed to persist audit entry', error)
   }
 }

@@ -93,7 +93,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       type: 'notification.send',
       payload: {
         userId: result.user.id,
-        title: `Welcome to Lanebook, ${result.carrier.legalName}`,
+        title: `Welcome to Ark Haulers, ${result.carrier.legalName}`,
         body: 'Your carrier account is approved. Sign in with the temporary credentials provided by ops — you will see tendered loads and rate confirmations here.',
         level: 'SUCCESS',
         metadata: { carrierId: id },

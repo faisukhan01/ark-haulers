@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { ZodError } from 'zod'
 
 /**
- * Canonical API response envelope for the Lanebook REST API (v1).
+ * Canonical API response envelope for the Ark Haulers REST API (v1).
  * Every success: { data, meta? } — every failure: { error: { code, message, details? } }.
  */
 
@@ -62,7 +62,7 @@ export function fail(error: unknown) {
       { status: 422 },
     )
   }
-  console.error('[lanebook:api] unhandled error:', error)
+  console.error('[ark-haulers:api] unhandled error:', error)
   return NextResponse.json(
     { error: { code: 'INTERNAL', message: 'Internal server error' } },
     { status: 500 },

@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
 
 /**
- * Lanebook webhook signing & verification.
+ * Ark Haulers webhook signing & verification.
  * ───────────────────────────────────────────────
  * All webhook traffic (inbound device pings and outbound event deliveries)
  * is authenticated with HMAC-SHA256 over the raw body, bound to a timestamp
@@ -9,18 +9,18 @@ import crypto from 'node:crypto'
 
  * Signature format:  `sha256=<hex hmac of "<timestamp>.<rawBody>">`
  * Inbound headers:
- *   X-Lanebook-Signature: sha256=<hex>
- *   X-Lanebook-Timestamp: <unix seconds>
+ *   X-ArkHaulers-Signature: sha256=<hex>
+ *   X-ArkHaulers-Timestamp: <unix seconds>
  * Outbound headers additionally carry:
- *   X-Lanebook-Event:    <event type>
- *   X-Lanebook-Delivery: <delivery id>
+ *   X-ArkHaulers-Event:    <event type>
+ *   X-ArkHaulers-Delivery: <delivery id>
  */
 
 export const TRACKING_WEBHOOK_PATH = '/api/v1/webhooks/tracking'
 
 /** Inbound device-gateway secret (devices/gateways authenticate with this). */
 export function trackingWebhookSecret(): string {
-  return process.env.WEBHOOK_SIGNING_SECRET || 'lanebook-dev-tracking-secret'
+  return process.env.WEBHOOK_SIGNING_SECRET || 'ark-haulers-dev-tracking-secret'
 }
 
 /** Replay tolerance for inbound signed requests. */
@@ -43,8 +43,8 @@ export type SignatureCheck =
 
 /** Verify an inbound signed request against the tracking webhook secret. */
 export function verifyTrackingSignature(rawBody: string, headers: Headers): SignatureCheck {
-  const sigHeader = headers.get('x-lanebook-signature')
-  const tsHeader = headers.get('x-lanebook-timestamp')
+  const sigHeader = headers.get('x-arkhaulers-signature')
+  const tsHeader = headers.get('x-arkhaulers-timestamp')
   if (!sigHeader || !tsHeader) return { ok: false, reason: 'missing_signature' }
 
   const match = /^sha256=([0-9a-fA-F]{64})$/.exec(sigHeader)
@@ -71,11 +71,11 @@ export function outboundDeliveryHeaders(params: {
   const timestamp = String(Math.floor(Date.now() / 1000))
   return {
     'Content-Type': 'application/json',
-    'User-Agent': 'Lanebook-Webhooks/1.0',
-    'X-Lanebook-Event': params.eventType,
-    'X-Lanebook-Delivery': params.deliveryId,
-    'X-Lanebook-Timestamp': timestamp,
-    'X-Lanebook-Signature': `sha256=${signPayload(params.secret, timestamp, params.body)}`,
+    'User-Agent': 'ArkHaulers-Webhooks/1.0',
+    'X-ArkHaulers-Event': params.eventType,
+    'X-ArkHaulers-Delivery': params.deliveryId,
+    'X-ArkHaulers-Timestamp': timestamp,
+    'X-ArkHaulers-Signature': `sha256=${signPayload(params.secret, timestamp, params.body)}`,
   }
 }
 
@@ -84,7 +84,7 @@ export function trackingIngestHeaders(body: string): Record<string, string> {
   const timestamp = String(Math.floor(Date.now() / 1000))
   return {
     'Content-Type': 'application/json',
-    'X-Lanebook-Timestamp': timestamp,
-    'X-Lanebook-Signature': `sha256=${signPayload(trackingWebhookSecret(), timestamp, body)}`,
+    'X-ArkHaulers-Timestamp': timestamp,
+    'X-ArkHaulers-Signature': `sha256=${signPayload(trackingWebhookSecret(), timestamp, body)}`,
   }
 }

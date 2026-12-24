@@ -1,8 +1,8 @@
 import { SignJWT, jwtVerify } from 'jose'
 import type { UserRole } from '@prisma/client'
 
-const ISSUER = 'lanebook'
-const AUDIENCE = 'lanebook-api'
+const ISSUER = 'ark-haulers'
+const AUDIENCE = 'ark-haulers-api'
 
 function secretKey() {
   const secret = process.env.JWT_SECRET

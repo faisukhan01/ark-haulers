@@ -14,7 +14,7 @@ import { accrueSettlement } from '@/lib/domain/settlements'
  * pipelines) run without blocking request handling. Single-init guarded.
  */
 
-const globalForEngine = globalThis as unknown as { __lanebookEngineStarted?: boolean }
+const globalForEngine = globalThis as unknown as { __arkHaulersEngineStarted?: boolean }
 
 const INSURANCE_WARNING_DAYS = 14
 const DAY_MS = 86_400_000
@@ -25,8 +25,8 @@ function dayKey(d: Date): string {
 }
 
 export function startEngine() {
-  if (globalForEngine.__lanebookEngineStarted) return
-  globalForEngine.__lanebookEngineStarted = true
+  if (globalForEngine.__arkHaulersEngineStarted) return
+  globalForEngine.__arkHaulersEngineStarted = true
 
   registerHandler('notification.send', async (payload) => {
     const title = String(payload.title ?? '')
@@ -266,7 +266,7 @@ export function startEngine() {
     type: 'insurance.expiryScan',
     payload: {},
     idempotencyKey: `insurance-scan:${dayKey(new Date())}`,
-  }).catch((error) => console.error('[lanebook:engine] boot scan enqueue failed', error))
+  }).catch((error) => console.error('[ark-haulers:engine] boot scan enqueue failed', error))
 
   /**
    * Daily settlement accrual scan (self-rescheduling): any shipment that is
@@ -310,7 +310,7 @@ export function startEngine() {
           })
         }
       } catch (error) {
-        console.error('[lanebook:engine] settlement accrual failed for', shipment.number, error)
+        console.error('[ark-haulers:engine] settlement accrual failed for', shipment.number, error)
       }
     }
 
@@ -328,14 +328,14 @@ export function startEngine() {
     type: 'settlement.accrualScan',
     payload: {},
     idempotencyKey: `settlement-scan:${dayKey(new Date())}`,
-  }).catch((error) => console.error('[lanebook:engine] boot settlement scan enqueue failed', error))
+  }).catch((error) => console.error('[ark-haulers:engine] boot settlement scan enqueue failed', error))
 
   const tick = async () => {
     try {
       await processOutbox()
       await processJobs()
     } catch (error) {
-      console.error('[lanebook:engine] tick failed', error)
+      console.error('[ark-haulers:engine] tick failed', error)
     }
   }
 

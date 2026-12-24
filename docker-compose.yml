@@ -1,4 +1,4 @@
-# Lanebook TMS — local/self-host stack (Postgres + migrate + app).
+# Ark Haulers TMS — local/self-host stack (Postgres + migrate + app).
 # Production runs on Vercel + Neon; this file is for demos and the AWS runbook.
 #
 #   docker compose up --build      → http://localhost:3000
@@ -11,15 +11,15 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: lanebook
-      POSTGRES_PASSWORD: lanebook
-      POSTGRES_DB: lanebook
+      POSTGRES_USER: arkhaulers
+      POSTGRES_PASSWORD: arkhaulers
+      POSTGRES_DB: arkhaulers
     ports:
       - "5432:5432"
     volumes:
-      - lanebook-pgdata:/var/lib/postgresql/data
+      - ark-haulers-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U lanebook -d lanebook"]
+      test: ["CMD-SHELL", "pg_isready -U arkhaulers -d arkhaulers"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -30,8 +30,8 @@ services:
       context: .
       target: migrator
     environment:
-      DATABASE_URL: postgresql://lanebook:lanebook@db:5432/lanebook
-      DIRECT_URL: postgresql://lanebook:lanebook@db:5432/lanebook
+      DATABASE_URL: postgresql://arkhaulers:arkhaulers@db:5432/arkhaulers
+      DIRECT_URL: postgresql://arkhaulers:arkhaulers@db:5432/arkhaulers
     depends_on:
       db:
         condition: service_healthy
@@ -45,8 +45,8 @@ services:
       - "3000:3000"
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://lanebook:lanebook@db:5432/lanebook
-      DIRECT_URL: postgresql://lanebook:lanebook@db:5432/lanebook
+      DATABASE_URL: postgresql://arkhaulers:arkhaulers@db:5432/arkhaulers
+      DIRECT_URL: postgresql://arkhaulers:arkhaulers@db:5432/arkhaulers
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       WEBHOOK_SIGNING_SECRET: ${WEBHOOK_SIGNING_SECRET:-change-me-too}
       AI_API_KEY: ${AI_API_KEY:-}
@@ -62,4 +62,4 @@ services:
       start_period: 20s
 
 volumes:
-  lanebook-pgdata:
+  ark-haulers-pgdata:

@@ -1,7 +1,7 @@
 'use client'
 
 /*
- * LaneBook brand mark — a semi rig hauling a hardcover book down the lane.
+ * Ark Haulers brand mark — a semi rig hauling a hardcover book down the lane.
  *
  * The trailer IS the book: amber hardcover with a bound spine on the left,
  * a page block on the fore-edge and a bookmark ribbon — and the live route
@@ -24,7 +24,7 @@
 
 import { memo, useId } from 'react'
 
-export interface LaneBookLogoProps {
+export interface ArkHaulersLogoProps {
   /** fixed pixel height of the vehicle mark (default 40) */
   height?: number
   /** stretch the mark to 100% of the parent width (height follows) */
@@ -33,7 +33,7 @@ export interface LaneBookLogoProps {
   tone?: 'ink' | 'bright'
   /** ambient driving loop; set false for static app chrome */
   animated?: boolean
-  /** render the LANEBOOK wordmark next to the mark */
+  /** render the ARK HAULERS wordmark next to the mark */
   word?: boolean
   wordFont?: 'anton' | 'sans'
   className?: string
@@ -206,7 +206,7 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
   )
 }
 
-export const LaneBookLogo = memo(function LaneBookLogo({
+export const ArkHaulersLogo = memo(function ArkHaulersLogo({
   height = 40,
   fill = false,
   tone = 'ink',
@@ -214,7 +214,7 @@ export const LaneBookLogo = memo(function LaneBookLogo({
   word = false,
   wordFont = 'anton',
   className,
-}: LaneBookLogoProps) {
+}: ArkHaulersLogoProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const wordSize = height * 0.56
 
@@ -226,7 +226,7 @@ export const LaneBookLogo = memo(function LaneBookLogo({
         data-font={wordFont}
         data-tone={tone}
         role="img"
-        aria-label="LaneBook"
+        aria-label="Ark Haulers"
         style={{ display: 'block', width: '100%' }}
       >
         <style dangerouslySetInnerHTML={{ __html: LOGO_CSS }} />
@@ -242,7 +242,7 @@ export const LaneBookLogo = memo(function LaneBookLogo({
       data-font={wordFont}
       data-tone={tone}
       role="img"
-      aria-label="LaneBook"
+      aria-label="Ark Haulers"
       style={{ gap: height * 0.16, ['--lblg-accent' as string]: '#f26522' }}
     >
       <style dangerouslySetInnerHTML={{ __html: LOGO_CSS }} />

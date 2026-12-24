@@ -53,7 +53,7 @@ prompt
 server.log
 # Skills directory
 /skills/
-# Lanebook repo hygiene — sandbox-local infrastructure
+# Ark Haulers repo hygiene — sandbox-local infrastructure
 /examples/
 /mini-services/*
 !/mini-services/gps-simulator/

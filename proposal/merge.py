@@ -18,11 +18,11 @@ writer.add_page(normalize_page_to_a4(cover_page))
 for page in PdfReader('body.pdf').pages:
     writer.add_page(normalize_page_to_a4(page))
 writer.add_metadata({
-    '/Title': 'Lanebook TMS - Operations Platform Proposal for PA Transport LLC',
+    '/Title': 'Ark Haulers TMS - Operations Platform Proposal for PA Transport LLC',
     '/Author': 'Faisal Arslan Khan',
     '/Creator': 'Z.ai',
-    '/Subject': 'Business proposal: Lanebook TMS adoption for PA Transport LLC and PA Logistics SVC',
+    '/Subject': 'Business proposal: Ark Haulers TMS adoption for PA Transport LLC and PA Logistics SVC',
 })
-with open('Lanebook-PA-Transport-Proposal.pdf', 'wb') as f:
+with open('Ark-Haulers-PA-Transport-Proposal.pdf', 'wb') as f:
     writer.write(f)
-print('merged: Lanebook-PA-Transport-Proposal.pdf, pages =', 1 + len(PdfReader('body.pdf').pages))
+print('merged: Ark-Haulers-PA-Transport-Proposal.pdf, pages =', 1 + len(PdfReader('body.pdf').pages))

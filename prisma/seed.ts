@@ -1,5 +1,5 @@
 /**
- * Lanebook demo seed — idempotent.
+ * Ark Haulers demo seed — idempotent.
  * Core seed (accounts, quotes, shipments) runs once; a second "ensure" pass
  * upgrades existing installs with Slice 2 demo data (carrier application with
  * real documents, accepted rate confirmation) without duplicating anything.
@@ -17,8 +17,28 @@ import bcrypt from 'bcryptjs'
 
 const db = new PrismaClient()
 
+const ADMIN_EMAIL = 'admin@arkhaulers.io'
+const ADMIN_PASSWORD = 'ArkHaulers!2025'
+// Pre-rebrand installs (Lanebook) carry the old admin row — migrate it so
+// existing production databases keep working with the new credentials.
+const LEGACY_ADMIN_EMAIL = 'admin@lanebook.io'
+
+async function migrateLegacyAdmin() {
+  const legacy = await db.user.findUnique({ where: { email: LEGACY_ADMIN_EMAIL } })
+  if (!legacy) return
+  await db.user.update({
+    where: { email: LEGACY_ADMIN_EMAIL },
+    data: {
+      email: ADMIN_EMAIL,
+      passwordHash: bcrypt.hashSync(ADMIN_PASSWORD, 10),
+    },
+  })
+  console.log(`Migrated legacy admin ${LEGACY_ADMIN_EMAIL} → ${ADMIN_EMAIL} (password reset to demo seed value).`)
+}
+
 async function main() {
-  const existingAdmin = await db.user.findUnique({ where: { email: 'admin@lanebook.io' } })
+  await migrateLegacyAdmin()
+  const existingAdmin = await db.user.findUnique({ where: { email: ADMIN_EMAIL } })
   if (!existingAdmin) {
     await seedCore()
   } else {
@@ -35,8 +55,8 @@ async function seedCore() {
   // ── Admin ──────────────────────────────────────────────
   const admin = await db.user.create({
     data: {
-      email: 'admin@lanebook.io',
-      passwordHash: hash('Lanebook!2025'),
+      email: 'admin@arkhaulers.io',
+      passwordHash: hash('ArkHaulers!2025'),
       name: 'Ops Control',
       role: 'ADMIN',
     },
@@ -252,7 +272,7 @@ async function seedCore() {
   await db.notification.create({
     data: {
       userId: customerUser.id,
-      title: 'Welcome to Lanebook',
+      title: 'Welcome to Ark Haulers',
       body: 'Your customer portal is ready — request quotes and track shipments in real time.',
       level: 'INFO',
     },
@@ -270,7 +290,7 @@ async function ensureSettlements() {
     where: { number: 'LB-2025-00003' },
     select: { id: true, carrierId: true },
   })
-  const admin = await db.user.findUnique({ where: { email: 'admin@lanebook.io' }, select: { id: true } })
+  const admin = await db.user.findUnique({ where: { email: 'admin@arkhaulers.io' }, select: { id: true } })
   if (!s3 || !s3.carrierId || !admin) {
     console.log('Settlements ensure skipped — demo shipment or admin not found.')
     return

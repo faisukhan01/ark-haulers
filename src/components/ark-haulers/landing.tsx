@@ -1,7 +1,7 @@
 'use client'
 
 /*
- * LaneBook landing page — scroll-driven brand experience.
+ * Ark Haulers landing page — scroll-driven brand experience.
  * Amber/orange palette (accent #f26522, deep #e4520d/#bd440b).
  *
  * Sections: full-bleed daylight truck-highway hero (real drone stock footage
@@ -13,7 +13,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
-import { LaneBookLogo } from '@/components/lanebook/brand-logo'
+import { ArkHaulersLogo } from '@/components/ark-haulers/brand-logo'
 import { useAppStore } from '@/lib/store/app-store'
 
 // Self-hosted and re-encoded all-intra (every frame a keyframe): scroll-scrubbed
@@ -152,7 +152,7 @@ const LB_CSS = `
 .lb-fl{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:13px}
 #lb-root .lb-fl a,#lb-root .lb-fl button{font-family:var(--font-body),system-ui,sans-serif;font-size:14px;color:rgba(255,255,255,.66);transition:color .25s;text-align:left;padding:0}
 #lb-root .lb-fl a:hover,#lb-root .lb-fl button:hover{color:var(--lb-accent)}
-.lb-fgiant{position:absolute;left:50%;bottom:-.06em;translate:-50% 0;z-index:0;text-align:center;font-family:var(--font-display),Impact,sans-serif;font-size:min(16.5vw,236px);line-height:.8;letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);user-select:none;pointer-events:none}
+.lb-fgiant{position:absolute;left:50%;bottom:-.06em;translate:-50% 0;z-index:0;text-align:center;font-family:var(--font-display),Impact,sans-serif;font-size:min(13.5vw,196px);line-height:.8;letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);user-select:none;pointer-events:none}
 .lb-fbar{position:relative;z-index:1;max-width:1440px;margin:30px auto 0;padding:22px 40px calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08)}
 .lb-fbar span{font-family:var(--font-mono),ui-monospace,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42)}
 @media (max-width:980px){
@@ -162,7 +162,7 @@ const LB_CSS = `
 @media (max-width:560px){
   .lb-fwrap{grid-template-columns:1fr;gap:36px}
   .lb-fbar{flex-direction:column;align-items:flex-start;gap:8px}
-  .lb-fgiant{font-size:14.5vw}
+  .lb-fgiant{font-size:12vw}
 }
 
 /* ---------- about / statement sheet ---------- */
@@ -1093,15 +1093,15 @@ export function LandingPage() {
     <div id="lb-root" ref={rootRef}>
       <style dangerouslySetInnerHTML={{ __html: LB_CSS }} />
       <p className="lb-sr">
-        LaneBook runs quoting, carrier tendering, live GPS tracking and proof of delivery as one
+        Ark Haulers runs quoting, carrier tendering, live GPS tracking and proof of delivery as one
         auditable freight network. The hero plays real daylight drone footage of semi trucks
         running a green highway.
       </p>
 
       {/* fixed glass navbar */}
       <header className="lb-nav" ref={navRef}>
-        <a className="lb-navlogo lb-ent" href="#top" ref={logoRef} aria-label="LaneBook home">
-          <LaneBookLogo height={40} tone="bright" />
+        <a className="lb-navlogo lb-ent" href="#top" ref={logoRef} aria-label="Ark Haulers home">
+          <ArkHaulersLogo height={40} tone="bright" />
         </a>
         <nav className="lb-navlinks" aria-label="Primary">
           <a href="#about">About</a>
@@ -1114,9 +1114,9 @@ export function LandingPage() {
         <div className="lb-navcta">
           <a
             className="lb-navpdf lb-ent"
-            href="/Lanebook-PA-Transport-Proposal.pdf"
-            download="Lanebook-Proposal-PA-Transport.pdf"
-            aria-label="Download the Lanebook proposal PDF"
+            href="/Ark-Haulers-PA-Transport-Proposal.pdf"
+            download="Ark-Haulers-Proposal-PA-Transport.pdf"
+            aria-label="Download the Ark Haulers proposal PDF"
           >
             <span className="lb-navpdf-t">Proposal PDF</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1199,9 +1199,9 @@ export function LandingPage() {
           </button>
           <a
             className="lb-pill lb-ghost"
-            href="/Lanebook-PA-Transport-Proposal.pdf"
-            download="Lanebook-Proposal-PA-Transport.pdf"
-            aria-label="Download the Lanebook proposal PDF"
+            href="/Ark-Haulers-PA-Transport-Proposal.pdf"
+            download="Ark-Haulers-Proposal-PA-Transport.pdf"
+            aria-label="Download the Ark Haulers proposal PDF"
           >
             Proposal PDF
           </a>
@@ -1316,7 +1316,7 @@ export function LandingPage() {
               </div>
             </div>
           </div>
-          <ul className="lb-hchips" aria-label="LaneBook highlights">
+          <ul className="lb-hchips" aria-label="Ark Haulers highlights">
             <li className="lb-hchip lb-ent">2,500+ shipments / mo</li>
             <li className="lb-hchip lb-ent">98.2% on-time delivery</li>
             <li className="lb-hchip lb-ent">24/7 live GPS tracking</li>
@@ -1324,12 +1324,12 @@ export function LandingPage() {
         </section>
       </div>
 
-      <section className="lb-stats" id="about" aria-label="About LaneBook">
+      <section className="lb-stats" id="about" aria-label="About Ark Haulers">
         <div className="lb-ab">
           <div className="lb-abwm" aria-hidden="true">
             ONE&nbsp;RECORD
           </div>
-          <p className="lb-kicker lb-ent lb-fent">The LaneBook standard</p>
+          <p className="lb-kicker lb-ent lb-fent">The Ark Haulers standard</p>
           <h2 className="lb-big">
             <span
               className="lb-ln2 lb-ent"
@@ -1372,10 +1372,10 @@ export function LandingPage() {
             </div>
           </div>
           <div className="lb-statmeta">
-            <span>LaneBook in numbers</span>
+            <span>Ark Haulers in numbers</span>
             <span className="lb-smtag">The network at a glance</span>
           </div>
-          <ul className="lb-nums" aria-label="LaneBook in numbers">
+          <ul className="lb-nums" aria-label="Ark Haulers in numbers">
             {STATS.map((s, i) => (
               <li
                 key={s.caption}
@@ -1593,7 +1593,7 @@ export function LandingPage() {
                 </h2>
                 <div className="lb-leadp">
                   <p>
-                    From quote to booking, from carrier tender to proof of delivery, LaneBook brings
+                    From quote to booking, from carrier tender to proof of delivery, Ark Haulers brings
                     every step of freight operations into one workflow.
                   </p>
                   <p>
@@ -1629,10 +1629,10 @@ export function LandingPage() {
         </div>
       </section>
 
-      <footer className="lb-foot" id="contact" aria-label="LaneBook footer">
+      <footer className="lb-foot" id="contact" aria-label="Ark Haulers footer">
         <div className="lb-fwrap">
           <div className="lb-fbrand lb-ent lb-fent">
-            <LaneBookLogo height={44} tone="bright" />
+            <ArkHaulersLogo height={44} tone="bright" />
             <p className="lb-ftag">
               The operating system for freight. One record from quote to carrier tender, GPS ping
               to signed proof of delivery.
@@ -1662,7 +1662,7 @@ export function LandingPage() {
           <nav className="lb-fcol lb-ent lb-fent" aria-label="Footer platform">
             <p className="lb-fh">Platform</p>
             <ul className="lb-fl">
-              <li><a href="#about">About LaneBook</a></li>
+              <li><a href="#about">About Ark Haulers</a></li>
               <li><a href="#about">The numbers</a></li>
               <li><a href="#top">Our network</a></li>
               <li><button type="button" onClick={enterPortal}>Portal login</button></li>
@@ -1672,19 +1672,19 @@ export function LandingPage() {
           <nav className="lb-fcol lb-ent lb-fent" aria-label="Footer contact">
             <p className="lb-fh">Contact</p>
             <ul className="lb-fl">
-              <li><a href="mailto:hello@lanebook.io">hello@lanebook.io</a></li>
-              <li><a href="mailto:support@lanebook.io">support@lanebook.io</a></li>
-              <li><a href="mailto:careers@lanebook.io">careers@lanebook.io</a></li>
+              <li><a href="mailto:hello@arkhaulers.io">hello@arkhaulers.io</a></li>
+              <li><a href="mailto:support@arkhaulers.io">support@arkhaulers.io</a></li>
+              <li><a href="mailto:careers@arkhaulers.io">careers@arkhaulers.io</a></li>
             </ul>
           </nav>
         </div>
 
         <div className="lb-fgiant lb-ent lb-fent" aria-hidden="true">
-          LANEBOOK
+          ARK HAULERS
         </div>
 
         <div className="lb-fbar">
-          <span>© 2025 Lanebook Freight Systems</span>
+          <span>© 2025 Ark Haulers Freight Systems</span>
           <span>All legs. One record.</span>
           <span>PK — NL — BR</span>
         </div>

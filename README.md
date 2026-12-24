@@ -1,6 +1,6 @@
 <div align="center">
 
-# Lanebook
+# Ark Haulers
 
 **Freight Operations & Carrier Portal Platform**
 
@@ -12,9 +12,9 @@
 
 ---
 
-## What is Lanebook
+## What is Ark Haulers
 
-Lanebook is a freight/TMS-style operations platform with three portals covering the entire shipment lifecycle:
+Ark Haulers is a freight/TMS-style operations platform with three portals covering the entire shipment lifecycle:
 
 | Portal | Who it serves | What it does |
 |---|---|---|
@@ -94,7 +94,7 @@ bun run dev
 
 | Portal | Email | Password |
 |---|---|---|
-| Ops console | `admin@lanebook.io` | `Lanebook!2025` |
+| Ops console | `admin@arkhaulers.io` | `ArkHaulers!2025` |
 | Customer | `demo@meridianfoods.com` | `Customer!2025` |
 | Carrier | `dispatch@ridgelinetransport.com` | `Carrier!2025` |
 

@@ -1,26 +1,26 @@
 'use client'
 
 /*
- * LaneBook sign-in — the quiet door.
+ * Ark Haulers sign-in — the quiet door.
  *
  * Simple premium editorial: warm paper sheet, hairline frame, Barlow
  * Condensed display type, IBM Plex Mono labels and the #f26522 accent —
  * the same language as the landing page. One clean white panel carries
  * the form. The old live-feed video is gone; its slot now carries the
- * "Haul with Lanebook" key — a physical 3D call to action with a sheen
+ * "Haul with Ark Haulers" key — a physical 3D call to action with a sheen
  * sweep and a driving route dot, right on the warm paper sheet.
  */
 
 import { api, ApiClientError, type SessionUser } from '@/lib/api-client'
 import { HOME_PAGE, useAppStore } from '@/lib/store/app-store'
-import { LaneBookLogo } from '@/components/lanebook/brand-logo'
+import { ArkHaulersLogo } from '@/components/ark-haulers/brand-logo'
 import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { ArrowRight, Loader2, Truck } from 'lucide-react'
 import { useState } from 'react'
 
 const DEMO_ACCOUNTS = [
-  { label: 'Ops', email: 'admin@lanebook.io', password: 'Lanebook!2025' },
+  { label: 'Ops', email: 'admin@arkhaulers.io', password: 'ArkHaulers!2025' },
   { label: 'Customer', email: 'demo@meridianfoods.com', password: 'Customer!2025' },
   { label: 'Carrier', email: 'dispatch@ridgelinetransport.com', password: 'Carrier!2025' },
 ]
@@ -205,13 +205,13 @@ export function LoginView() {
 
       {/* chrome */}
       <header className="lbg-head lbg-ent" style={{ animationDelay: '0.05s' }}>
-        <LaneBookLogo height={44} tone="ink" />
+        <ArkHaulersLogo height={44} tone="ink" />
         <button type="button" className="lbg-back" onClick={() => navigate('landing')}>
           <span aria-hidden="true">&larr;</span> Back to site
         </button>
       </header>
 
-      <main className="lbg-main" aria-label="Sign in to LaneBook">
+      <main className="lbg-main" aria-label="Sign in to Ark Haulers">
         {/* editorial copy */}
         <div className="lbg-copy">
           <p className="lbg-kicker lbg-ent" style={{ animationDelay: '0.12s' }}>
@@ -235,7 +235,7 @@ export function LoginView() {
         {/* panel */}
         <section className="lbg-panel" aria-label="Sign in form">
           <p className="lbg-pk">
-            <b>Lanebook</b> Portal
+            <b>Ark Haulers</b> Portal
           </p>
           <h2 className="lbg-title">
             Welcome back<span className="lbg-acc">.</span>
@@ -304,10 +304,10 @@ export function LoginView() {
               type="button"
               className="lbg-cta3d-btn"
               onClick={() => navigate('apply-carrier')}
-              aria-label="Haul with Lanebook — apply as a carrier"
+              aria-label="Haul with Ark Haulers — apply as a carrier"
             >
               <Truck aria-hidden="true" className="lbg-cta-trk" />
-              <span>Haul with Lanebook</span>
+              <span>Haul with Ark Haulers</span>
               <ArrowRight aria-hidden="true" className="lbg-cta-arrow" />
             </button>
             <div className="lbg-cta-route" aria-hidden="true" />
@@ -333,7 +333,7 @@ export function LoginView() {
 
       {/* footer strip */}
       <footer className="lbg-foot lbg-ent" style={{ animationDelay: '0.62s' }}>
-        <span>&copy; 2025 Lanebook Freight Systems</span>
+        <span>&copy; 2025 Ark Haulers Freight Systems</span>
         <span>All legs. One record.</span>
       </footer>
     </div>

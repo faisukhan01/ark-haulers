@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# Lanebook TMS — production image (multi-stage, bun + Next.js standalone)
+# Ark Haulers TMS — production image (multi-stage, bun + Next.js standalone)
 #
 # Targets:
 #   deps     — full dependency install (base for migrator/builder)
@@ -7,8 +7,8 @@
 #   builder  — full source; produces .next/standalone (static+public inlined)
 #   runner   — slim runtime with ONLY the standalone server (small image)
 #
-# Build:  docker build --target runner -t lanebook-tms .
-# Run:    docker run -p 3000:3000 --env-file .env lanebook-tms
+# Build:  docker build --target runner -t ark-haulers-tms .
+# Run:    docker run -p 3000:3000 --env-file .env ark-haulers-tms
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── deps ─────────────────────────────────────────────────────────────────────

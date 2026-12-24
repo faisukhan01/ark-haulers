@@ -1,11 +1,11 @@
 /**
- * Lanebook GPS Device Gateway Simulator
+ * Ark Haulers GPS Device Gateway Simulator
  * ─────────────────────────────────────
  * Stands in for a real telematics provider (Samsara / Motive style):
  *  1. Simulates device fleets driving seeded lanes and POSTs signed pings to
- *     the Lanebook tracking webhook (same contract as production devices).
+ *     the Ark Haulers tracking webhook (same contract as production devices).
  *  2. Acts as the demo CUSTOMER endpoint (`/webhook-receiver`) that receives
- *     Lanebook's outbound webhook deliveries — proving the signed fan-out.
+ *     Ark Haulers's outbound webhook deliveries — proving the signed fan-out.
  *  3. `POST /selftest` exercises every ingest guard (bad signature, replay,
  *     duplicate eventId, stale seq) so the security model is demoable.
  *
@@ -16,7 +16,7 @@ import crypto from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
 const PORT = 3031
-const LANEBOOK_BASE = 'http://localhost:3000'
+const ARK HAULERS_BASE = 'http://localhost:3000'
 
 // ── config ───────────────────────────────────────────────────────────────────
 
@@ -36,7 +36,7 @@ function readProjectEnv(key: string, fallback = ''): string {
   return fallback
 }
 
-const TRACKING_SECRET = readProjectEnv('WEBHOOK_SIGNING_SECRET', 'lanebook-dev-tracking-secret')
+const TRACKING_SECRET = readProjectEnv('WEBHOOK_SIGNING_SECRET', 'ark-haulers-dev-tracking-secret')
 const RECEIVER_SECRET = readProjectEnv('DEMO_RECEIVER_SECRET', 'whsec_demo_receiver_9f3ac2b1')
 
 // ── geo table (mirrors src/lib/geo/cities.ts) ────────────────────────────────
@@ -85,12 +85,12 @@ interface Simulation {
   log: string[]
 }
 
-const globalSim = globalThis as unknown as { __lanebookSims?: Map<string, Simulation> }
-const sims = globalSim.__lanebookSims ?? new Map<string, Simulation>()
-globalSim.__lanebookSims = sims
+const globalSim = globalThis as unknown as { __arkHaulersSims?: Map<string, Simulation> }
+const sims = globalSim.__arkHaulersSims ?? new Map<string, Simulation>()
+globalSim.__arkHaulersSims = sims
 
-const received: Array<Record<string, unknown>> = globalThis.__lanebookReceived as never ?? []
-;(globalThis as unknown as { __lanebookReceived?: unknown }).__lanebookReceived = received
+const received: Array<Record<string, unknown>> = globalThis.__arkHaulersReceived as never ?? []
+;(globalThis as unknown as { __arkHaulersReceived?: unknown }).__arkHaulersReceived = received
 
 function pushLog(sim: Simulation, line: string) {
   sim.log.unshift(`[${new Date().toISOString().slice(11, 19)}] ${line}`)
@@ -127,12 +127,12 @@ async function sendPing(sim: Simulation, overrides?: Partial<{ eventId: string; 
   if (overrides?.tamper) sig = '0'.repeat(64)
 
   try {
-    const res = await fetch(`${LANEBOOK_BASE}/api/v1/webhooks/tracking`, {
+    const res = await fetch(`${ARK HAULERS_BASE}/api/v1/webhooks/tracking`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Lanebook-Timestamp': ts,
-        'X-Lanebook-Signature': `sha256=${sig}`,
+        'X-ArkHaulers-Timestamp': ts,
+        'X-ArkHaulers-Signature': `sha256=${sig}`,
       },
       body,
     })
@@ -244,7 +244,7 @@ const server = Bun.serve({
     if (url.pathname === '/status' && req.method === 'GET') {
       return json({
         ok: true,
-        service: 'lanebook-gps-simulator',
+        service: 'ark-haulers-gps-simulator',
         activeSimulations: [...sims.values()]
           .filter((s) => s.timer)
           .map((s) => ({ shipmentNumber: s.shipmentNumber, seq: s.seq, step: s.step, maxSteps: s.maxSteps, lastResult: s.lastResult, log: s.log })),
@@ -299,11 +299,11 @@ const server = Bun.serve({
       })
     }
 
-    // 3) Demo customer endpoint — Lanebook's outbound deliveries land here ──
+    // 3) Demo customer endpoint — Ark Haulers's outbound deliveries land here ──
     if (url.pathname === '/webhook-receiver' && req.method === 'POST') {
       const raw = await req.text()
-      const sig = req.headers.get('x-lanebook-signature') ?? ''
-      const ts = req.headers.get('x-lanebook-timestamp') ?? ''
+      const sig = req.headers.get('x-arkhaulers-signature') ?? ''
+      const ts = req.headers.get('x-arkhaulers-timestamp') ?? ''
       const expected = sign(RECEIVER_SECRET, ts, raw)
       const valid = crypto.timingSafeEqual(Buffer.from(sig.replace('sha256=', '')), Buffer.from(expected))
       let payload: Record<string, unknown> = {}
@@ -312,8 +312,8 @@ const server = Bun.serve({
       } catch {}
       received.unshift({
         receivedAt: new Date().toISOString(),
-        eventType: req.headers.get('x-lanebook-event'),
-        deliveryId: req.headers.get('x-lanebook-delivery'),
+        eventType: req.headers.get('x-arkhaulers-event'),
+        deliveryId: req.headers.get('x-arkhaulers-delivery'),
         signatureValid: valid,
         payload,
       })

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Lanebook brand type system:
+// Ark Haulers brand type system:
 //  - display: Barlow Condensed — tall industrial grotesque inspired by Californian
 //    road signage, i.e. literally the lettering of highways. Made for freight.
 //  - body:    Barlow — the matching text companion, clean and highly readable.
@@ -40,10 +40,10 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lanebook — Freight Operations Platform",
+  title: "Ark Haulers — Freight Operations Platform",
   description:
-    "Lanebook runs quoting, booking, carrier tendering, live GPS tracking and proof of delivery as one auditable network under one accountable team.",
-  keywords: ["Lanebook", "TMS", "freight", "logistics", "carrier portal", "shipment tracking"],
+    "Ark Haulers runs quoting, booking, carrier tendering, live GPS tracking and proof of delivery as one auditable network under one accountable team.",
+  keywords: ["Ark Haulers", "TMS", "freight", "logistics", "carrier portal", "shipment tracking"],
   authors: [{ name: "Faisal Arslan Khan" }],
 };
 

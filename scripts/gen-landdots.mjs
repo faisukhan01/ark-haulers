@@ -1,4 +1,4 @@
-// Generates public/landdots.json — the dotted-land dataset for the LaneBook globe.
+// Generates public/landdots.json — the dotted-land dataset for the Ark Haulers globe.
 // Method (per spec): sample an even staggered grid on the sphere (lat -58..80 every
 // 1.7deg), keep points inside land polygons (even-odd ray test with bbox precheck),
 // emit flat int array of lon*10 / lat*10 pairs.

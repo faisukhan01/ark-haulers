@@ -3,7 +3,7 @@ import { db } from '@/lib/db'
 import { verifySession, type SessionClaims } from '@/lib/auth/jwt'
 import { ApiError } from '@/lib/api/response'
 
-export const SESSION_COOKIE = 'lanebook_session'
+export const SESSION_COOKIE = 'arkhaulers_session'
 
 export type AuthUser = SessionClaims & {
   customerId: string | null
