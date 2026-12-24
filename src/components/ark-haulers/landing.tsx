@@ -234,9 +234,8 @@ const LB_CSS = `
 .lb-wfping{fill:none;stroke:var(--lb-accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:lb-wfping 2.6s cubic-bezier(.3,.6,.4,1) infinite}
 .lb-wfping.p2{animation-delay:1.3s}
 @keyframes lb-wfping{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(2.4);opacity:0}}
-.lb-wfpar{fill:#f26522;stroke:rgba(13,11,8,.35);stroke-width:1.2}
-.lb-wfpartape{stroke:rgba(13,11,8,.42);stroke-width:1.6;stroke-linecap:round;fill:none}
-.lb-wframp{stroke:var(--lb-accent);stroke-width:2.4;stroke-linecap:round;fill:none;opacity:.75}
+.lb-wfvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lb-wfstage::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,8,.22),rgba(13,11,8,0) 32%,rgba(13,11,8,0) 68%,rgba(13,11,8,.26));pointer-events:none}
 .lb-wftruck{animation:lb-wfdrive 7.5s linear infinite}
 @keyframes lb-wfdrive{0%{transform:translateX(-140px)}100%{transform:translateX(600px)}}
 .lb-wfride{animation:lb-wfbob .9s ease-in-out infinite}
@@ -254,8 +253,7 @@ const LB_CSS = `
   .lb-wfcard{max-width:660px}
 }
 @media (prefers-reduced-motion:reduce){
-  .lb-wfroute,.lb-wfping,.lb-wftruck,.lb-wfride,.lb-wfwheel,.lb-wfbarline,.lb-wfmote{animation:none}
-  .lb-wfmote{opacity:1}
+  .lb-wfroute,.lb-wfping,.lb-wftruck,.lb-wfride,.lb-wfwheel,.lb-wfbarline{animation:none}
 }
 
 /* ---------- services ---------- */
@@ -555,6 +553,14 @@ export function LandingPage() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const rec = new URLSearchParams(window.location.search).get('rec') === '1'
+
+    // workflow stage loops: real footage stays still under reduced motion
+    if (reduced) {
+      root.querySelectorAll<HTMLVideoElement>('.lb-wfvid').forEach((v) => {
+        v.removeAttribute('autoplay')
+        v.pause()
+      })
+    }
 
     // ---------- state ----------
     const st = {
@@ -999,11 +1005,10 @@ export function LandingPage() {
         root.classList.toggle('lb-ph1', settled)
       }
 
-      // the footage spans the WHOLE pinned distance (approach + strip crossing)
-      // so the background keeps moving until the strip exits — the scene never
-      // sits on a frozen frame while the user is still scrolling
-      const qAll = clamp01((scrollY - trackTop) / ((A + Bv0) * vh))
-      const target = qAll * (st.dur - 1 / 48)
+      // the footage completes during the approach, so the vehicle animation is
+      // its own beat — the headline strip then crosses over the settled final
+      // frame (the text never chases a moving truck)
+      const target = q * (st.dur - 1 / 48)
       // frame-rate independent smoothing with a catch-up gear after fast flicks
       const dtf = Math.min(100, Math.max(1, now - (st.frameT || now)))
       st.frameT = now
@@ -1447,36 +1452,8 @@ export function LandingPage() {
           <div className="lb-wfrow">
             <div className="lb-wfcard lb-ent lb-fent">
               <div className="lb-wfstage">
-                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                  {/* ground lane */}
-                  <path className="lb-wfrail" d="M16 212H464" />
-                  <path className="lb-wfroute" d="M16 212H464" strokeDasharray="12 10" />
-                  {/* parcels queuing up, then lifting into the trailer one by one */}
-                  <g className="lb-wfmote">
-                    <rect className="lb-wfpar" x="58" y="192" width="20" height="16" rx="2" />
-                    <path className="lb-wfpartape" d="M68 192v16M58 200h20" />
-                  </g>
-                  <g className="lb-wfmote p2">
-                    <rect className="lb-wfpar" x="84" y="192" width="20" height="16" rx="2" />
-                    <path className="lb-wfpartape" d="M94 192v16M84 200h20" />
-                  </g>
-                  <g className="lb-wfmote p3">
-                    <rect className="lb-wfpar" x="110" y="192" width="20" height="16" rx="2" />
-                    <path className="lb-wfpartape" d="M120 192v16M110 200h20" />
-                  </g>
-                  <circle className="lb-wfping" cx="84" cy="182" r="10" />
-                  {/* parked rig, rear open, being loaded */}
-                  <rect x="150" y="142" width="112" height="56" rx="3" fill="#f26522" fillOpacity=".92" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" />
-                  <path d="M168 142v56M188 142v56M208 142v56M228 142v56" stroke="rgba(13,11,8,.28)" strokeWidth="2" fill="none" />
-                  <path d="M262 198v-34q0-6 6-6h16q13 0 17 11l5.5 13v16Z" fill="#e4520d" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" strokeLinejoin="round" />
-                  <path d="M272 164h13q8 0 12 8l3 7h-28Z" fill="#fef3ee" opacity=".9" />
-                  <circle cx="176" cy="203" r="9" fill="#1c1917" />
-                  <path d="M169.5 203h13M176 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
-                  <circle cx="294" cy="203" r="9" fill="#1c1917" />
-                  <path d="M287.5 203h13M294 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
-                  <circle className="lb-wfpin" cx="322" cy="188" r="4" />
-                  <circle className="lb-wfping" cx="322" cy="188" r="8" />
-                </svg>
+                {/* real dock footage — forklift loads the truck */}
+                <video className="lb-wfvid" src="/videos/wf-load.mp4" poster="/videos/wf-load.jpg" autoPlay muted loop playsInline preload="metadata" />
               </div>
               <p className="lb-wfstep"><i>01</i>Book</p>
               <h3>Quote and book</h3>
@@ -1487,36 +1464,8 @@ export function LandingPage() {
             </div>
             <div className="lb-wfcard lb-ent lb-fent">
               <div className="lb-wfstage">
-                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                  {/* lane */}
-                  <path className="lb-wfrail" d="M16 206H464" />
-                  <path className="lb-wfroute" d="M16 206H464" strokeDasharray="12 10" />
-                  {/* moving rig */}
-                  <g className="lb-wftruck">
-                    <g className="lb-wfride">
-                      <circle className="lb-wfping" cx="52" cy="118" r="10" />
-                      <circle className="lb-wfpin" cx="52" cy="118" r="5" />
-                      <rect x="14" y="140" width="76" height="40" rx="3" fill="#f26522" opacity=".92" />
-                      <path d="M22 148h60M22 156h44" stroke="rgba(13,11,8,.4)" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-                      <path
-                        d="M92 180v-18q0-5 5-5h14q10 0 13.5 8.5L128 172v8Z"
-                        fill="#e4520d"
-                        stroke="rgba(13,11,8,.35)"
-                        strokeWidth="1.4"
-                        strokeLinejoin="round"
-                      />
-                      <path d="M99 162h11q6 0 9.4 7.4l.7 1.6H99Z" fill="#fef3ee" opacity=".9" />
-                    </g>
-                    <g className="lb-wfwheel">
-                      <circle cx="34" cy="184" r="7.5" fill="#1c1917" />
-                      <path d="M28.4 184h11.2M34 178.4v11.2" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
-                    </g>
-                    <g className="lb-wfwheel">
-                      <circle cx="110" cy="184" r="7.5" fill="#1c1917" />
-                      <path d="M104.4 184h11.2M110 178.4v11.2" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
-                    </g>
-                  </g>
-                </svg>
+                {/* real highway footage — freight on the motorway */}
+                <video className="lb-wfvid" src="/videos/wf-haul.mp4" poster="/videos/wf-haul.jpg" autoPlay muted loop playsInline preload="metadata" />
               </div>
               <p className="lb-wfstep"><i>02</i>Haul</p>
               <h3>Dispatch and track</h3>
@@ -1527,37 +1476,8 @@ export function LandingPage() {
             </div>
             <div className="lb-wfcard lb-ent lb-fent">
               <div className="lb-wfstage">
-                <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                  {/* ground lane */}
-                  <path className="lb-wfrail" d="M16 212H464" />
-                  <path className="lb-wfroute" d="M16 212H464" strokeDasharray="12 10" />
-                  {/* parcels rolling out of the trailer down the ramp, one after another */}
-                  <g className="lb-wfmote out">
-                    <rect className="lb-wfpar" x="386" y="194" width="20" height="16" rx="2" />
-                    <path className="lb-wfpartape" d="M396 194v16M386 202h20" />
-                  </g>
-                  <g className="lb-wfmote out p2">
-                    <rect className="lb-wfpar" x="412" y="194" width="20" height="16" rx="2" />
-                    <path className="lb-wfpartape" d="M422 194v16M412 202h20" />
-                  </g>
-                  <g className="lb-wfmote out p3">
-                    <rect className="lb-wfpar" x="438" y="194" width="20" height="16" rx="2" />
-                    <path className="lb-wfpartape" d="M448 194v16M438 202h20" />
-                  </g>
-                  {/* parked rig, cab first, rear open with an exit ramp */}
-                  <path d="M218 198v-34q0-6-6-6h-16q-13 0-17 11l-5.5 13v16Z" fill="#e4520d" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" strokeLinejoin="round" />
-                  <path d="M208 164h-13q-8 0-12 8l-3 7h28Z" fill="#fef3ee" opacity=".9" />
-                  <rect x="218" y="142" width="112" height="56" rx="3" fill="#f26522" fillOpacity=".92" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" />
-                  <path d="M236 142v56M256 142v56M276 142v56M296 142v56" stroke="rgba(13,11,8,.28)" strokeWidth="2" fill="none" />
-                  <path className="lb-wframp" d="M330 198L354 212" />
-                  <circle cx="188" cy="203" r="9" fill="#1c1917" />
-                  <path d="M181.5 203h13M188 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
-                  <circle cx="292" cy="203" r="9" fill="#1c1917" />
-                  <path d="M285.5 203h13M292 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
-                  <circle className="lb-wfpin" cx="150" cy="188" r="4" />
-                  <circle className="lb-wfping" cx="150" cy="188" r="8" />
-                  <circle className="lb-wfping p2" cx="422" cy="184" r="10" />
-                </svg>
+                {/* real delivery footage — boxes come off the van */}
+                <video className="lb-wfvid" src="/videos/wf-unload.mp4" poster="/videos/wf-unload.jpg" autoPlay muted loop playsInline preload="metadata" />
               </div>
               <p className="lb-wfstep"><i>03</i>Settle</p>
               <h3>Invoice and settle</h3>
