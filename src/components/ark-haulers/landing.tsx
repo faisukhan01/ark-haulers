@@ -642,8 +642,8 @@ export function LandingPage() {
       st.stripW = strip.scrollWidth
       st.lettersW = letters.offsetWidth
       st.trackTop = track.getBoundingClientRect().top + window.scrollY
-      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * 0.85
-      st.trackH = (1 + 1.15 + B) * st.vh
+      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * 0.66
+      st.trackH = (1 + 0.9 + B) * st.vh
       track.style.height = `${st.trackH}px`
       measureCards()
       // start parked off-screen right (matches r = 0 state)
@@ -957,7 +957,7 @@ export function LandingPage() {
 
       // services scrub (skipped entirely while the scene is out of view)
       const trackTop = st.trackTop
-      const A = 1.15
+      const A = 0.9
       const trackInView =
         scrollY + vh > trackTop - 0.25 * vh && scrollY < trackTop + st.trackH + 0.25 * vh
       // progress hairline parks itself while the scene is off-screen
@@ -968,7 +968,7 @@ export function LandingPage() {
 
       // aesthetic labeling: cheap class toggles — shot detection follows the
       // (lerped) video time, the master switch gates the whole annotation layer
-      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * 0.85
+      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * 0.66
       const qAnn = clamp01((scrollY - trackTop) / (A * vh))
       const rAnn = clamp01((scrollY - trackTop - A * vh) / (Bv0 * vh))
       const annOn = trackInView && qAnn > 0.015 && rAnn < 0.045
@@ -1013,7 +1013,7 @@ export function LandingPage() {
       const dtf = Math.min(100, Math.max(1, now - (st.frameT || now)))
       st.frameT = now
       const lag = Math.abs(target - st.cur)
-      const smF = lag > 0.4 ? 0.5 : 0.34
+      const smF = lag > 0.4 ? 0.6 : 0.42
       const sm = 1 - Math.pow(1 - smF, dtf / 16.67)
       st.cur += (target - st.cur) * (reduced ? 1 : sm)
       // quantized seeks: land only on the footage's 30fps frame grid and only
