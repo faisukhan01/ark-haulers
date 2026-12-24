@@ -5,7 +5,8 @@
  * Amber/orange palette (accent #f26522, deep #e4520d/#bd440b).
  *
  * Sections: full-bleed daylight truck-highway hero (real drone stock footage
- * of semis on a green highway, not AI) under a fixed glass navbar -> editorial
+ * of semis on a green highway, not AI) under a fixed glass navbar -> dotted
+ * world-map network section (animated hub corridors) -> editorial
  * "WE MOVE FREIGHT / WE OWN THE OUTCOME" statement sheet with count-up stats
  * -> scrubbed-video services scene. The hero is a plain in-flow 100svh
  * section: text and video scroll away together, so the frame never goes
@@ -15,6 +16,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArkHaulersLogo } from '@/components/ark-haulers/brand-logo'
 import { useAppStore } from '@/lib/store/app-store'
+import LAND_DOTS from '../../../public/landdots.json'
 
 // Self-hosted and re-encoded all-intra (every frame a keyframe): scroll-scrubbed
 // seeks resolve in a single frame decode, which is what keeps the services
@@ -63,9 +65,6 @@ const LB_CSS = `
 .lb-navcta{display:flex;align-items:center;gap:14px;flex-shrink:0}
 #lb-root .lb-navlogin{display:inline-flex;align-items:center;height:40px;padding:0 22px;border-radius:999px;background:var(--lb-accent);color:#fff;font-family:var(--font-mono),ui-monospace,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;transition:background-color .25s,transform .25s}
 #lb-root .lb-navlogin:hover{background:var(--lb-accent-deep);transform:translateY(-1px)}
-#lb-root .lb-navpdf{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:border-color .25s,color .25s,background-color .25s,transform .25s}
-#lb-root .lb-navpdf:hover{border-color:var(--lb-accent);color:#fff;background:rgba(242,101,34,.16);transform:translateY(-1px)}
-#lb-root .lb-navpdf svg{width:13px;height:13px;flex-shrink:0}
 .lb-burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);flex-shrink:0}
 .lb-burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--lb-accent);transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
 .lb-burger.lb-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -78,9 +77,6 @@ const LB_CSS = `
   .lb-burger{display:inline-flex}
   .lb-navlogin{height:36px;padding:0 16px;font-size:10.5px}
   #lb-root .lb-navlogin{height:36px;padding:0 16px;font-size:10.5px}
-  #lb-root .lb-navpdf{height:36px;padding:0 12px;font-size:10px;gap:6px}
-  #lb-root .lb-navpdf .lb-navpdf-t{display:none}
-  #lb-root .lb-navpdf{width:44px;padding:0;justify-content:center;height:40px}
 }
 
 /* ---------- mobile menu ---------- */
@@ -220,17 +216,17 @@ const LB_CSS = `
 .lb-readout{position:absolute;left:calc(26*var(--u)*1px);top:calc(52*var(--u)*1px);font-family:var(--font-mono),ui-monospace,monospace;font-weight:400;font-size:calc(10.5*var(--u)*1px);letter-spacing:.06em;color:var(--lb-ink);opacity:0;transition:opacity .5s}
 #lb-root.lb-ph1 .lb-readout{opacity:1}
 .lb-band{position:absolute;left:0;right:0;top:var(--edge-px);bottom:0;color:#fff}
-.lb-strip{position:absolute;left:0;top:calc(76*var(--u)*1px);display:flex;gap:calc(120*var(--u)*1px);will-change:transform}
-.lb-lead{display:flex;gap:calc(64*var(--u)*1px);flex-shrink:0}
-.lb-sh{font-family:var(--font-display),Impact,sans-serif;font-weight:600;font-size:calc(64*var(--u)*1px);line-height:.98;text-transform:uppercase;white-space:nowrap;color:#fff}
+.lb-strip{position:absolute;left:0;top:calc(76*var(--u)*1px);display:flex;gap:calc(140*var(--u)*1px);will-change:transform}
+.lb-lead{display:flex;gap:calc(72*var(--u)*1px);flex-shrink:0}
+.lb-sh{font-family:var(--font-display),Impact,sans-serif;font-weight:600;font-size:calc(74*var(--u)*1px);line-height:.98;text-transform:uppercase;white-space:nowrap;color:#fff}
 .lb-sh .lb-accent{color:var(--lb-accent)}
-.lb-leadp{width:calc(250*var(--u)*1px);font-size:calc(12*var(--u)*1px);line-height:1.5;color:rgba(255,255,255,.62);flex-shrink:0}
+.lb-leadp{width:calc(320*var(--u)*1px);font-size:calc(16*var(--u)*1px);line-height:1.55;color:rgba(255,255,255,.72);flex-shrink:0}
 .lb-leadp p+p{margin-top:1em}
-.lb-card{width:calc(270*var(--u)*1px);padding:0 calc(30*var(--u)*1px);border-left:1px solid rgba(255,255,255,.12);flex-shrink:0}
+.lb-card{width:calc(320*var(--u)*1px);padding:0 calc(34*var(--u)*1px);border-left:1px solid rgba(255,255,255,.14);flex-shrink:0}
 .lb-card.lb-first{border-left:0;padding-left:0}
-.lb-card svg{width:calc(38*var(--u)*1px);height:calc(38*var(--u)*1px);stroke:#fff;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.lb-card h3{margin-top:calc(22*var(--u)*1px);font-family:var(--font-display),Impact,sans-serif;font-weight:600;font-size:calc(26*var(--u)*1px);line-height:1.05;text-transform:uppercase;color:#fff}
-.lb-card p{margin-top:calc(14*var(--u)*1px);font-size:calc(12.4*var(--u)*1px);line-height:1.5;color:#fff}
+.lb-card svg{width:calc(48*var(--u)*1px);height:calc(48*var(--u)*1px);stroke:#fff;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lb-card h3{margin-top:calc(26*var(--u)*1px);font-family:var(--font-display),Impact,sans-serif;font-weight:600;font-size:calc(36*var(--u)*1px);line-height:1.05;text-transform:uppercase;color:#fff}
+.lb-card p{margin-top:calc(18*var(--u)*1px);font-size:calc(16*var(--u)*1px);line-height:1.55;color:#fff}
 .lb-clip{-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .lb-opill{position:absolute;left:50%;bottom:calc(36*var(--u)*1px);transform:translateX(-50%);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:calc(11*var(--u)*1px) calc(22*var(--u)*1px);font-weight:500;font-size:calc(10*var(--u)*1px);letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:0;translate:0 24px;transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
 #lb-root.lb-ph1 .lb-opill{opacity:1;translate:0 0}
@@ -251,13 +247,51 @@ const LB_CSS = `
 .lb-land .lb-hl{font-size:clamp(38px,10vh,72px)}
 
 /* ---------- services phone / landscape framing ---------- */
-.lb-hp .lb-strip{top:calc(var(--scene-line) - var(--edge-px) + 12px);gap:calc(56*var(--u)*1px);padding-left:22px}
-.lb-hp .lb-lead{flex-direction:column;gap:calc(24*var(--u)*1px)}
-.lb-hp .lb-sh{font-size:calc(46*var(--u)*1px)}
-.lb-hp .lb-leadp{width:calc(300*var(--u)*1px);font-size:calc(13*var(--u)*1px)}
-.lb-hp .lb-card{width:calc(250*var(--u)*1px)}
-.lb-hp .lb-card p{font-size:calc(13*var(--u)*1px)}
+.lb-hp .lb-strip{top:calc(var(--scene-line) - var(--edge-px) + 12px);gap:calc(64*var(--u)*1px);padding-left:22px}
+.lb-hp .lb-lead{flex-direction:column;gap:calc(22*var(--u)*1px)}
+.lb-hp .lb-sh{font-size:calc(54*var(--u)*1px)}
+.lb-hp .lb-leadp{width:calc(330*var(--u)*1px);font-size:calc(14*var(--u)*1px)}
+.lb-hp .lb-card{width:calc(300*var(--u)*1px)}
+.lb-hp .lb-card h3{font-size:calc(30*var(--u)*1px)}
+.lb-hp .lb-card p{font-size:calc(14.5*var(--u)*1px)}
 .lb-hp .lb-readout{left:auto;right:16px;top:auto;bottom:14px;font-size:11px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+
+/* ---------- network map ---------- */
+.lb-net{position:relative;z-index:3;background:#0b0a08;color:#fff;overflow:hidden}
+.lb-net::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0,rgba(242,101,34,.55) 50%,transparent 100%)}
+.lb-netin{position:relative;max-width:1440px;margin:0 auto;padding:clamp(76px,9vw,124px) clamp(22px,6vw,88px) 0}
+.lb-netbig{margin-top:22px;font-family:var(--font-display),Impact,sans-serif;font-weight:700;font-size:clamp(40px,6.6vw,100px);line-height:.96;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.lb-netbig .lb-nl{display:block}
+.lb-netbig .lb-nlacc{color:var(--lb-accent)}
+.lb-netlede{margin-top:24px;max-width:600px;font-family:var(--font-body),system-ui,sans-serif;font-size:clamp(15px,1.25vw,18px);line-height:1.62;color:rgba(255,255,255,.66)}
+.lb-netlede b{color:#fff;font-weight:600}
+.lb-netmap{position:relative;max-width:1440px;margin:0 auto;padding:clamp(26px,4vw,54px) clamp(22px,6vw,88px) clamp(56px,6.5vw,96px)}
+.lb-netstage svg{display:block;width:100%;height:auto}
+.lb-netdots{fill:none;stroke:rgba(255,255,255,.3);stroke-width:6.2;stroke-linecap:round}
+.lb-netlat{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1.5;stroke-dasharray:4 14}
+.lb-corridor{fill:none;stroke:var(--lb-accent);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:16 22;animation:lb-lane 2.4s linear infinite;opacity:.92;filter:drop-shadow(0 0 8px rgba(242,101,34,.4))}
+.lb-corridor.c2{animation-delay:-.8s}
+.lb-corridor.c3{animation-delay:-1.6s}
+@keyframes lb-lane{to{stroke-dashoffset:-38}}
+.lb-hubring{fill:none;stroke:var(--lb-accent);stroke-width:2.4;transform-box:fill-box;transform-origin:center;animation:lb-hubpulse 2.8s cubic-bezier(.3,.6,.4,1) infinite}
+@keyframes lb-hubpulse{0%{transform:scale(.35);opacity:.95}72%{transform:scale(2);opacity:0}100%{transform:scale(2);opacity:0}}
+.lb-hubcore{fill:var(--lb-accent)}
+.lb-hubdot{fill:#fff}
+.lb-netcode{font-family:var(--font-mono),ui-monospace,monospace;font-size:56px;letter-spacing:10px;fill:rgba(255,255,255,.88)}
+.lb-netsub{font-family:var(--font-mono),ui-monospace,monospace;font-size:36px;letter-spacing:6px;fill:rgba(255,255,255,.42)}
+.lb-netchips{margin-top:clamp(30px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.lb-netchip{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 20px;font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78);background:rgba(255,255,255,.03)}
+.lb-netchip b{color:var(--lb-accent);font-weight:500}
+.lb-netchip i{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--lb-accent);box-shadow:0 0 10px rgba(242,101,34,.8);flex-shrink:0}
+.lb-netchip.lb-dim{border-style:dashed;color:rgba(255,255,255,.5)}
+@media (max-width:640px){
+  .lb-netsub{display:none}
+  .lb-netcode{font-size:84px;letter-spacing:6px}
+  .lb-netchip{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .lb-corridor,.lb-hubring{animation:none}
+}
 
 /* ---------- scene annotations (aesthetic labeling + doodles) ---------- */
 .lb-vfx{position:absolute;z-index:1;pointer-events:none;font-family:var(--font-mono),ui-monospace,monospace;color:var(--lb-ink)}
@@ -329,7 +363,7 @@ const LB_CSS = `
 .lb-hp .al-fl{display:none}
 .lb-hp .al-hud{left:16px!important;top:74px!important}
 .lb-hp .al-man{left:auto!important;right:14px!important;top:auto!important;bottom:40px!important}
-.lb-hp .lb-opill{bottom:118px}
+.lb-hp .lb-opill{bottom:14px}
 .lb-hp .lb-letters{font-size:calc(150*var(--u)*1px)}
 @media (prefers-reduced-motion:reduce){
   #lb-root .lb-vfx,#lb-root .lb-al,#lb-root .lb-draw path,#lb-root .lb-vfx circle{transition:none!important;animation:none!important}
@@ -410,6 +444,36 @@ const CARDS = [
     title: ['AI', 'DOCUMENT DATA'],
     body: 'Shipment data is extracted from uploaded paperwork automatically, cutting rekeying to zero.',
   },
+]
+
+// ── network map — dotted world + hub corridors ───────────────────────────────
+// landdots.json is a pre-projected dotted world map (x/y grid pairs, north is
+// +y). SVG flips y so north renders up; the Antarctic peninsula fringe
+// (y < -500) is dropped for a cleaner composition. Hub positions were read
+// off the dataset grid: Rotterdam (28,394), Lahore (725,235), Santos
+// (-473,-179). One static <path> carries all ~3.5k dots.
+const MAP_W = 3600
+const MAP_H = 1480
+const MAP_OX = 1790
+const MAP_CY = 860
+const NET_DOTS = (() => {
+  const segs: string[] = []
+  for (let i = 0; i < LAND_DOTS.length; i += 2) {
+    const y = LAND_DOTS[i + 1] as number
+    if (y < -500) continue
+    segs.push(`M${(LAND_DOTS[i] as number) + MAP_OX} ${MAP_CY - y}h.01`)
+  }
+  return segs.join('')
+})()
+const NET_HUBS = [
+  { code: 'LHE', city: 'LAHORE · PK', x: 725 + MAP_OX, y: MAP_CY - 235, lx: 755 + MAP_OX, ly: MAP_CY - 245, anchor: 'start' },
+  { code: 'RTM', city: 'ROTTERDAM · NL', x: 28 + MAP_OX, y: MAP_CY - 394, lx: 8 + MAP_OX, ly: MAP_CY - 420, anchor: 'end' },
+  { code: 'SSZ', city: 'SANTOS · BR', x: -473 + MAP_OX, y: MAP_CY + 179, lx: -493 + MAP_OX, ly: MAP_CY + 155, anchor: 'end' },
+] as const
+const NET_CORRIDORS = [
+  `M${725 + MAP_OX} ${MAP_CY - 235}Q${310 + MAP_OX} ${MAP_CY - 560} ${28 + MAP_OX} ${MAP_CY - 394}`,
+  `M${28 + MAP_OX} ${MAP_CY - 394}Q${-490 + MAP_OX} ${MAP_CY - 160} ${-473 + MAP_OX} ${MAP_CY + 179}`,
+  `M${-473 + MAP_OX} ${MAP_CY + 179}Q${110 + MAP_OX} ${MAP_CY + 290} ${725 + MAP_OX} ${MAP_CY - 235}`,
 ]
 
 const STATS = [
@@ -1112,19 +1176,6 @@ export function LandingPage() {
           <a href="#contact">Contact</a>
         </nav>
         <div className="lb-navcta">
-          <a
-            className="lb-navpdf lb-ent"
-            href="/Ark-Haulers-PA-Transport-Proposal.pdf"
-            download="Ark-Haulers-Proposal-PA-Transport.pdf"
-            aria-label="Download the Ark Haulers proposal PDF"
-          >
-            <span className="lb-navpdf-t">Proposal PDF</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-          </a>
           <button type="button" className="lb-navlogin lb-ent" ref={portalRef} onClick={enterPortal}>
             Portal login
           </button>
@@ -1197,14 +1248,6 @@ export function LandingPage() {
           >
             Portal login
           </button>
-          <a
-            className="lb-pill lb-ghost"
-            href="/Ark-Haulers-PA-Transport-Proposal.pdf"
-            download="Ark-Haulers-Proposal-PA-Transport.pdf"
-            aria-label="Download the Ark Haulers proposal PDF"
-          >
-            Proposal PDF
-          </a>
           <button
             type="button"
             className="lb-pill lb-ghost"
@@ -1324,6 +1367,67 @@ export function LandingPage() {
         </section>
       </div>
 
+      {/* network map — corridors across three continents */}
+      <section className="lb-net" id="network" aria-label="The Ark Haulers network">
+        <div className="lb-netin">
+          <p className="lb-kicker lb-ent lb-fent">Our network</p>
+          <h2 className="lb-netbig">
+            <span className="lb-nl lb-ent lb-fent">BUILT TO HAUL.</span>
+            <span className="lb-nl lb-nlacc lb-ent lb-fent">WIRED TO TRACK.</span>
+          </h2>
+          <p className="lb-netlede lb-ent lb-fent">
+            Three continents on <b>one operating system</b> — lanes quoted in seconds, carriers
+            tendered in clicks, freight GPS-pinged end to end and every hand-off settled on the
+            same record.
+          </p>
+        </div>
+        <div className="lb-netmap">
+          <div className="lb-netstage lb-ent lb-fent" aria-hidden="true">
+            <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} preserveAspectRatio="xMidYMid meet" focusable="false">
+              {/* latitude hairlines (equator + tropics) */}
+              <path className="lb-netlat" d={`M40 ${MAP_CY + 20}H${MAP_W - 40}`} />
+              <path className="lb-netlat" d={`M40 ${MAP_CY - 206}H${MAP_W - 40}`} />
+              <path className="lb-netlat" d={`M40 ${MAP_CY + 246}H${MAP_W - 40}`} />
+              {/* dotted landmass — one static path, ~3.5k dots */}
+              <path className="lb-netdots" d={NET_DOTS} />
+              {/* animated corridors */}
+              <path className="lb-corridor" d={NET_CORRIDORS[0]} />
+              <path className="lb-corridor c2" d={NET_CORRIDORS[1]} />
+              <path className="lb-corridor c3" d={NET_CORRIDORS[2]} />
+              {/* hubs */}
+              {NET_HUBS.map((h, i) => (
+                <g key={h.code}>
+                  <circle className="lb-hubring" cx={h.x} cy={h.y} r="30" style={{ animationDelay: `${i * 0.55}s` }} />
+                  <circle className="lb-hubcore" cx={h.x} cy={h.y} r="11" />
+                  <circle className="lb-hubdot" cx={h.x} cy={h.y} r="4.5" />
+                  <text className="lb-netcode" x={h.lx} y={h.ly} textAnchor={h.anchor}>
+                    {h.code}
+                  </text>
+                  <text className="lb-netsub" x={h.lx} y={h.ly + 44} textAnchor={h.anchor}>
+                    {h.city}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
+          <div className="lb-netchips lb-ent lb-fent">
+            <span className="lb-netchip">
+              <i />
+              <b>LHE → RTM</b>Asia–Europe corridor
+            </span>
+            <span className="lb-netchip">
+              <i />
+              <b>RTM → SSZ</b>Atlantic corridor
+            </span>
+            <span className="lb-netchip">
+              <i />
+              <b>SSZ → LHE</b>Southern corridor
+            </span>
+            <span className="lb-netchip lb-dim">HMAC-signed GPS feed · live</span>
+          </div>
+        </div>
+      </section>
+
       <section className="lb-stats" id="about" aria-label="About Ark Haulers">
         <div className="lb-ab">
           <div className="lb-abwm" aria-hidden="true">
@@ -1367,7 +1471,7 @@ export function LandingPage() {
               </p>
               <div className="lb-links">
                 <a href="#services">Our services</a>
-                <a href="#top">Our network</a>
+                <a href="#network">Our network</a>
               </div>
             </div>
           </div>
@@ -1664,7 +1768,7 @@ export function LandingPage() {
             <ul className="lb-fl">
               <li><a href="#about">About Ark Haulers</a></li>
               <li><a href="#about">The numbers</a></li>
-              <li><a href="#top">Our network</a></li>
+              <li><a href="#network">Our network</a></li>
               <li><button type="button" onClick={enterPortal}>Portal login</button></li>
             </ul>
           </nav>

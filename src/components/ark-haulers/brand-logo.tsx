@@ -1,19 +1,18 @@
 'use client'
 
 /*
- * Ark Haulers brand mark — a semi rig hauling a hardcover book down the lane.
+ * Ark Haulers brand mark — a semi rig hauling a branded container down the lane.
  *
- * The trailer IS the book: amber hardcover with a bound spine on the left,
- * a page block on the fore-edge and a bookmark ribbon — and the live route
- * lane (origin → destination) is drawn straight across the cover. One look
- * says "Lane Book" without a single letter.
+ * The trailer IS the container: amber box with corrugation ribs, a stencil
+ * ARK HAULERS wordmark on the side panel and container door hardware on the
+ * right edge — and the live route lane (origin → destination) runs along the
+ * bottom rail. One look says "Ark Haulers" even before you read the letters.
  *
  * Pure SVG + CSS keyframes (zero JS per frame, GPU-composited):
  *  - rotating wheel rims + road dashes running under the rig (it drives)
- *  - an animated route lane flowing across the book cover
+ *  - an animated route lane flowing along the container rail
  *  - speed streaks trailing the trailer
- *  - a sheen sweep across the cover (the "video" moment)
- *  - a gently swaying bookmark ribbon
+ *  - a sheen sweep across the container (the "video" moment)
  *  - subtle suspension bob, ground shadow and headlight pulse
  *
  * tone="ink"    → for light backgrounds
@@ -50,6 +49,7 @@ const LOGO_CSS = `
 .lblg[data-font="anton"] .lblg-word{font-family:var(--font-display),Impact,'Arial Narrow',sans-serif;font-weight:600;letter-spacing:.06em}
 .lblg[data-font="sans"] .lblg-word{font-family:var(--font-body),system-ui,sans-serif;font-weight:800;letter-spacing:.035em}
 .lblg-word .lblg-w2{color:var(--lblg-accent,#f26522)}
+.lblg-marktxt{font-family:var(--font-display),'Arial Narrow',Impact,sans-serif;font-weight:800}
 .lblg-rim{transform-box:fill-box;transform-origin:center;animation:lblg-spin .8s linear infinite}
 .lblg-road{animation:lblg-road .58s linear infinite}
 .lblg-route{animation:lblg-route .8s linear infinite}
@@ -60,9 +60,7 @@ const LOGO_CSS = `
 .lblg-truck{animation:lblg-bob 1.7s ease-in-out infinite}
 .lblg-shadow{transform-box:fill-box;transform-origin:center;animation:lblg-shadow 1.7s ease-in-out infinite}
 .lblg-beam{animation:lblg-beam 1.7s ease-in-out infinite}
-.lblg-ribbon{transform-box:fill-box;transform-origin:50% 0;animation:lblg-sway 2.8s ease-in-out infinite}
 @keyframes lblg-spin{to{transform:rotate(360deg)}}
-@keyframes lblg-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(3deg)}}
 @keyframes lblg-road{to{stroke-dashoffset:52}}
 @keyframes lblg-route{to{stroke-dashoffset:-14.8}}
 @keyframes lblg-streak{0%{opacity:0;transform:translateX(9px)}28%{opacity:.8}100%{opacity:0;transform:translateX(-16px)}}
@@ -120,38 +118,54 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
       <ellipse className="lblg-shadow" cx="99" cy="58" rx="60" ry="2.6" fill="#1c1917" opacity=".4" />
 
       <g className="lblg-truck">
-        {/* trailer — the "book": amber hardcover, bound spine, page block, bookmark */}
+        {/* trailer — the "container": amber box, corrugation ribs, stencil wordmark,
+            door hardware on the right, live route lane along the bottom rail */}
         <rect x="36" y="8" width="84" height="38" rx="4" fill={`url(#${uid}tr)`} stroke="#bd440b" strokeWidth="1" />
         <g clipPath={`url(#${uid}clip)`}>
-          {/* bound spine */}
-          <rect x="36" y="8" width="10.5" height="38" fill={`url(#${uid}cab)`} />
-          <line x1="47.5" y1="9" x2="47.5" y2="45" stroke="#832f08" strokeOpacity=".55" strokeWidth="1.3" />
-          <line x1="50" y1="9" x2="50" y2="45" stroke="#832f08" strokeOpacity=".28" strokeWidth="1.1" />
-          {/* bookmark ribbon (gently swaying) */}
-          <path className="lblg-ribbon" d="M58.5 8h8.4v16l-4.2-3.6-4.2 3.6Z" fill="#bd440b" />
-          <path className="lblg-ribbon" d="M58.5 8h8.4v2.6h-8.4Z" fill="#9b3809" />
-          {/* page block on the fore-edge */}
-          <rect x="112.5" y="11.5" width="7" height="31" rx="2" fill="#fde3d8" />
-          <path d="M114.9 12.5v28.5M117 12.5v28.5M119 12.5v28.5" stroke="#f7a47c" strokeWidth="1" opacity=".75" fill="none" />
+          {/* corrugation ribs */}
+          <path
+            d="M44 8v38M52 8v38M60 8v38M68 8v38M76 8v38M84 8v38M92 8v38M100 8v38M108 8v38"
+            stroke="#832f08"
+            strokeOpacity=".16"
+            strokeWidth="1.6"
+            fill="none"
+          />
+          {/* stencil wordmark on the side panel */}
+          <text className="lblg-marktxt" x="76" y="23.5" textAnchor="middle" fill="#ffffff" fontSize="12.5" letterSpacing="1.4">
+            ARK
+          </text>
+          <text className="lblg-marktxt" x="76" y="35.5" textAnchor="middle" fill="#ffffff" fontSize="12.5" letterSpacing=".9">
+            HAULERS
+          </text>
+          {/* door seam + hinges (right edge) */}
+          <line x1="114" y1="8" x2="114" y2="46" stroke="#832f08" strokeOpacity=".5" strokeWidth="1.3" />
+          <path
+            d="M116.2 14h2.6M116.2 22h2.6M116.2 30h2.6M116.2 38h2.6"
+            stroke="#832f08"
+            strokeOpacity=".45"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            fill="none"
+          />
           {/* sheen sweep */}
           <rect className="lblg-sweep" x="58" y="2" width="28" height="52" fill={`url(#${uid}sheen)`} />
         </g>
         {/* route lane: origin dot -> flowing dashes -> destination marker */}
         <line
           className="lblg-route"
-          x1="60"
-          y1="27"
-          x2="101"
-          y2="27"
+          x1="52"
+          y1="41"
+          x2="102"
+          y2="41"
           stroke="#ffffff"
           strokeWidth="1.7"
           strokeDasharray="4.2 3.2"
           strokeLinecap="round"
           opacity=".92"
         />
-        <circle cx="56" cy="27" r="2.7" fill="#ffffff" opacity=".95" />
-        <circle cx="107" cy="27" r="3.4" fill="#ffffff" />
-        <circle cx="107" cy="27" r="1.5" fill="#e4520d" />
+        <circle cx="46" cy="41" r="2.6" fill="#ffffff" opacity=".95" />
+        <circle cx="108" cy="41" r="3.2" fill="#ffffff" />
+        <circle cx="108" cy="41" r="1.4" fill="#e4520d" />
 
         {/* chassis */}
         <line x1="44" y1="46.4" x2="160" y2="46.4" stroke="#292524" strokeWidth="3.2" strokeLinecap="round" />
