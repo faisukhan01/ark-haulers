@@ -1,17 +1,18 @@
 'use client'
 
 /*
- * Ark Haulers brand mark — a semi rig whose body IS the name.
+ * Ark Haulers brand mark — a semi rig whose body IS its own name.
  *
- * No box, no container: the cab hauls the wordmark itself — ARK HAULERS in
- * stencil display type riding on a low flatbed slab above the chassis, with
- * a light sweep gliding through the letters. One look says "Ark Haulers"
- * because that's all the truck is carrying.
+ * No box, no floor: the cab hauls nothing but the name — ARK HAULERS in big
+ * stencil display type with the wheels bolted straight to the letters (one
+ * under the A of ARK, two under HAULERS, one under the cab) and a light sweep
+ * gliding through the glyphs. One look says "Ark Haulers" because that is
+ * literally all the truck is carrying.
  *
  * Pure SVG + CSS keyframes (zero JS per frame, GPU-composited):
  *  - rotating wheel rims + road dashes running under the rig (it drives)
  *  - a sheen sweep through the letterforms (the "video" moment)
- *  - speed streaks trailing the flatbed
+ *  - speed streaks trailing the rig
  *  - subtle suspension bob, ground shadow and headlight pulse
  *
  * tone="ink"    → for light backgrounds
@@ -101,10 +102,10 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           <stop offset="1" stopColor="#f26522" stopOpacity="0" />
         </radialGradient>
         <clipPath id={`${uid}txt`}>
-          <text className="lblg-marktxt" x="79" y="23" textAnchor="middle" fontSize="15" letterSpacing="2">
+          <text className="lblg-marktxt" x="37" y="27" fontSize="23" letterSpacing="1.5">
             ARK
           </text>
-          <text className="lblg-marktxt" x="79" y="37.5" textAnchor="middle" fontSize="14.2" letterSpacing="1.1">
+          <text className="lblg-marktxt" x="37" y="42" fontSize="17.5" letterSpacing=".8">
             HAULERS
           </text>
         </clipPath>
@@ -120,23 +121,18 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
       <ellipse className="lblg-shadow" cx="99" cy="58" rx="60" ry="2.6" fill="#1c1917" opacity=".4" />
 
       <g className="lblg-truck">
-        {/* no box body — the wordmark IS the body: ARK HAULERS in stencil type
-            riding a low flatbed slab above the chassis, sheen through letters */}
-        <text className="lblg-marktxt" x="79" y="23" textAnchor="middle" fill={`url(#${uid}tr)`} fontSize="15" letterSpacing="2">
+        {/* no body, no floor — the name IS the body: ARK HAULERS in big stencil
+            type, wheels bolted straight to the letters, sheen through glyphs */}
+        <text className="lblg-marktxt" x="37" y="27" fill={`url(#${uid}tr)`} fontSize="23" letterSpacing="1.5">
           ARK
         </text>
-        <text className="lblg-marktxt" x="79" y="37.5" textAnchor="middle" fill={`url(#${uid}tr)`} fontSize="14.2" letterSpacing="1.1">
+        <text className="lblg-marktxt" x="37" y="42" fill={`url(#${uid}tr)`} fontSize="17.5" letterSpacing=".8">
           HAULERS
         </text>
         {/* sheen sweep through the letterforms */}
         <g clipPath={`url(#${uid}txt)`}>
-          <rect className="lblg-sweep" x="40" y="6" width="26" height="40" fill={`url(#${uid}sheen)`} />
+          <rect className="lblg-sweep" x="40" y="6" width="26" height="42" fill={`url(#${uid}sheen)`} />
         </g>
-        {/* low flatbed slab the name rides on */}
-        <rect x="38" y="40.5" width="82" height="5.5" rx="2.4" fill={`url(#${uid}cab)`} stroke="#9b3809" strokeWidth=".8" />
-
-        {/* chassis */}
-        <line x1="44" y1="46.4" x2="160" y2="46.4" stroke="#292524" strokeWidth="3.2" strokeLinecap="round" />
 
         {/* cab */}
         <path
@@ -151,8 +147,9 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         <circle className="lblg-beam" cx="163" cy="43" r="2.1" fill="#fac9b1" />
       </g>
 
-      {/* wheels */}
-      {[54, 70, 141].map((cx) => (
+      {/* wheels — bolted straight to the letters (one under the A of ARK, two
+          under HAULERS) + the cab wheel */}
+      {[46, 70, 96, 141].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="50" r="8.6" fill="#1c1917" />
           <circle cx={cx} cy="50" r="7.7" fill="none" stroke="#0c0a09" strokeWidth="1.2" />

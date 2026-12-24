@@ -234,31 +234,28 @@ const LB_CSS = `
 .lb-wfping{fill:none;stroke:var(--lb-accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:lb-wfping 2.6s cubic-bezier(.3,.6,.4,1) infinite}
 .lb-wfping.p2{animation-delay:1.3s}
 @keyframes lb-wfping{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(2.4);opacity:0}}
-.lb-wfdoc{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.3);stroke-width:1.4}
-.lb-wfdl{stroke:rgba(255,255,255,.35);stroke-width:2.4;stroke-linecap:round;fill:none}
-.lb-wfdl.a{stroke:var(--lb-accent)}
-.lb-wfcheck{fill:none;stroke:var(--lb-accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:lb-wfcheck 3.4s ease infinite}
-@keyframes lb-wfcheck{0%{stroke-dashoffset:26;opacity:0}12%{opacity:1}42%{stroke-dashoffset:0}72%{stroke-dashoffset:0;opacity:1}86%,100%{opacity:0}}
+.lb-wfpar{fill:#f26522;stroke:rgba(13,11,8,.35);stroke-width:1.2}
+.lb-wfpartape{stroke:rgba(13,11,8,.42);stroke-width:1.6;stroke-linecap:round;fill:none}
+.lb-wframp{stroke:var(--lb-accent);stroke-width:2.4;stroke-linecap:round;fill:none;opacity:.75}
 .lb-wftruck{animation:lb-wfdrive 7.5s linear infinite}
 @keyframes lb-wfdrive{0%{transform:translateX(-140px)}100%{transform:translateX(600px)}}
 .lb-wfride{animation:lb-wfbob .9s ease-in-out infinite}
 @keyframes lb-wfbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 .lb-wfwheel{transform-box:fill-box;transform-origin:center;animation:lb-wfspin .8s linear infinite}
 @keyframes lb-wfspin{to{transform:rotate(360deg)}}
-.lb-wfrowl{opacity:0;animation:lb-wfrows 4.8s ease infinite}
-.lb-wfrowl.r2{animation-delay:.4s}
-.lb-wfrowl.r3{animation-delay:.8s}
-@keyframes lb-wfrows{0%{opacity:0;transform:translateX(-16px)}14%{opacity:1;transform:translateX(0)}80%{opacity:1;transform:translateX(0)}92%,100%{opacity:0;transform:translateX(8px)}}
-.lb-wfpaid{opacity:0;transform-box:fill-box;transform-origin:center;animation:lb-wfpaid 4.8s cubic-bezier(.2,.9,.3,1.35) infinite}
-@keyframes lb-wfpaid{0%,56%{opacity:0;transform:scale(1.9) rotate(-16deg)}66%{opacity:1;transform:scale(1) rotate(-9deg)}86%{opacity:1}96%,100%{opacity:0}}
-.lb-wfpaidt{font-family:var(--font-mono),ui-monospace,monospace;font-weight:600;letter-spacing:4px;fill:var(--lb-accent)}
+.lb-wfmote{animation:lb-wfload 4.2s cubic-bezier(.55,.1,.4,1) infinite}
+.lb-wfmote.p2{animation-delay:1.4s}
+.lb-wfmote.p3{animation-delay:2.8s}
+.lb-wfmote.out{animation-name:lb-wfunload}
+@keyframes lb-wfload{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}38%{transform:translate(26px,-66px)}62%{transform:translate(112px,-70px)}74%{transform:translate(130px,-56px)}84%{opacity:1;transform:translate(130px,-44px)}92%{opacity:0}100%{opacity:0;transform:translate(130px,-44px)}}
+@keyframes lb-wfunload{0%{opacity:0;transform:translate(-140px,-48px)}10%{opacity:1}45%{transform:translate(-60px,-58px)}65%{transform:translate(-14px,-30px)}78%{opacity:1;transform:translate(0,0)}88%{opacity:1;transform:translate(0,0)}96%{opacity:0}100%{opacity:0;transform:translate(0,0)}}
 @media (max-width:1020px){
   .lb-wfrow{grid-template-columns:1fr;gap:40px}
   .lb-wfcard{max-width:660px}
 }
 @media (prefers-reduced-motion:reduce){
-  .lb-wfroute,.lb-wfping,.lb-wftruck,.lb-wfride,.lb-wfwheel,.lb-wfbarline{animation:none}
-  .lb-wfcheck,.lb-wfrowl,.lb-wfpaid{animation:none;opacity:1}
+  .lb-wfroute,.lb-wfping,.lb-wftruck,.lb-wfride,.lb-wfwheel,.lb-wfbarline,.lb-wfmote{animation:none}
+  .lb-wfmote{opacity:1}
 }
 
 /* ---------- services ---------- */
@@ -639,8 +636,8 @@ export function LandingPage() {
       st.stripW = strip.scrollWidth
       st.lettersW = letters.offsetWidth
       st.trackTop = track.getBoundingClientRect().top + window.scrollY
-      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * 1.1
-      st.trackH = (1 + 1.6 + B) * st.vh
+      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * 0.85
+      st.trackH = (1 + 1.15 + B) * st.vh
       track.style.height = `${st.trackH}px`
       measureCards()
       // start parked off-screen right (matches r = 0 state)
@@ -954,7 +951,7 @@ export function LandingPage() {
 
       // services scrub (skipped entirely while the scene is out of view)
       const trackTop = st.trackTop
-      const A = 1.6
+      const A = 1.15
       const trackInView =
         scrollY + vh > trackTop - 0.25 * vh && scrollY < trackTop + st.trackH + 0.25 * vh
       // progress hairline parks itself while the scene is off-screen
@@ -965,7 +962,7 @@ export function LandingPage() {
 
       // aesthetic labeling: cheap class toggles — shot detection follows the
       // (lerped) video time, the master switch gates the whole annotation layer
-      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * 1.1
+      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * 0.85
       const qAnn = clamp01((scrollY - trackTop) / (A * vh))
       const rAnn = clamp01((scrollY - trackTop - A * vh) / (Bv0 * vh))
       const annOn = trackInView && qAnn > 0.015 && rAnn < 0.045
@@ -1002,12 +999,16 @@ export function LandingPage() {
         root.classList.toggle('lb-ph1', settled)
       }
 
-      const target = q * (st.dur - 1 / 48)
+      // the footage spans the WHOLE pinned distance (approach + strip crossing)
+      // so the background keeps moving until the strip exits — the scene never
+      // sits on a frozen frame while the user is still scrolling
+      const qAll = clamp01((scrollY - trackTop) / ((A + Bv0) * vh))
+      const target = qAll * (st.dur - 1 / 48)
       // frame-rate independent smoothing with a catch-up gear after fast flicks
       const dtf = Math.min(100, Math.max(1, now - (st.frameT || now)))
       st.frameT = now
       const lag = Math.abs(target - st.cur)
-      const smF = lag > 0.55 ? 0.36 : 0.24
+      const smF = lag > 0.4 ? 0.5 : 0.34
       const sm = 1 - Math.pow(1 - smF, dtf / 16.67)
       st.cur += (target - st.cur) * (reduced ? 1 : sm)
       // quantized seeks: land only on the footage's 30fps frame grid and only
@@ -1447,19 +1448,34 @@ export function LandingPage() {
             <div className="lb-wfcard lb-ent lb-fent">
               <div className="lb-wfstage">
                 <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                  {/* booking card */}
-                  <rect className="lb-wfdoc" x="150" y="42" width="180" height="112" rx="6" />
-                  <path className="lb-wfdl" d="M170 66h96M170 82h70M170 98h84" />
-                  <path className="lb-wfdl a" d="M170 122h44" strokeWidth="3.4" />
-                  <circle cx="308" cy="132" r="17" fill="#0d0b08" stroke="rgba(242,101,34,.9)" strokeWidth="2" />
-                  <path className="lb-wfcheck" d="M299 132l6.5 6.5L319 125" />
-                  {/* lane */}
-                  <path className="lb-wfrail" d="M36 226C150 176 300 236 444 168" />
-                  <path className="lb-wfroute" d="M36 226C150 176 300 236 444 168" />
-                  <circle className="lb-wfpin" cx="36" cy="226" r="6" />
-                  <circle className="lb-wfping" cx="36" cy="226" r="11" />
-                  <circle className="lb-wfpin" cx="444" cy="168" r="7" />
-                  <circle className="lb-wfping p2" cx="444" cy="168" r="11" />
+                  {/* ground lane */}
+                  <path className="lb-wfrail" d="M16 212H464" />
+                  <path className="lb-wfroute" d="M16 212H464" strokeDasharray="12 10" />
+                  {/* parcels queuing up, then lifting into the trailer one by one */}
+                  <g className="lb-wfmote">
+                    <rect className="lb-wfpar" x="58" y="192" width="20" height="16" rx="2" />
+                    <path className="lb-wfpartape" d="M68 192v16M58 200h20" />
+                  </g>
+                  <g className="lb-wfmote p2">
+                    <rect className="lb-wfpar" x="84" y="192" width="20" height="16" rx="2" />
+                    <path className="lb-wfpartape" d="M94 192v16M84 200h20" />
+                  </g>
+                  <g className="lb-wfmote p3">
+                    <rect className="lb-wfpar" x="110" y="192" width="20" height="16" rx="2" />
+                    <path className="lb-wfpartape" d="M120 192v16M110 200h20" />
+                  </g>
+                  <circle className="lb-wfping" cx="84" cy="182" r="10" />
+                  {/* parked rig, rear open, being loaded */}
+                  <rect x="150" y="142" width="112" height="56" rx="3" fill="#f26522" fillOpacity=".92" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" />
+                  <path d="M168 142v56M188 142v56M208 142v56M228 142v56" stroke="rgba(13,11,8,.28)" strokeWidth="2" fill="none" />
+                  <path d="M262 198v-34q0-6 6-6h16q13 0 17 11l5.5 13v16Z" fill="#e4520d" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" strokeLinejoin="round" />
+                  <path d="M272 164h13q8 0 12 8l3 7h-28Z" fill="#fef3ee" opacity=".9" />
+                  <circle cx="176" cy="203" r="9" fill="#1c1917" />
+                  <path d="M169.5 203h13M176 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
+                  <circle cx="294" cy="203" r="9" fill="#1c1917" />
+                  <path d="M287.5 203h13M294 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
+                  <circle className="lb-wfpin" cx="322" cy="188" r="4" />
+                  <circle className="lb-wfping" cx="322" cy="188" r="8" />
                 </svg>
               </div>
               <p className="lb-wfstep"><i>01</i>Book</p>
@@ -1512,33 +1528,35 @@ export function LandingPage() {
             <div className="lb-wfcard lb-ent lb-fent">
               <div className="lb-wfstage">
                 <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-                  {/* invoice */}
-                  <rect className="lb-wfdoc" x="130" y="34" width="220" height="150" rx="6" />
-                  <path className="lb-wfdl a" d="M152 56h56" strokeWidth="3.4" />
-                  <g className="lb-wfrowl">
-                    <path className="lb-wfdl" d="M152 84h92" />
-                    <path className="lb-wfdl" d="M268 84h56" strokeOpacity=".55" />
+                  {/* ground lane */}
+                  <path className="lb-wfrail" d="M16 212H464" />
+                  <path className="lb-wfroute" d="M16 212H464" strokeDasharray="12 10" />
+                  {/* parcels rolling out of the trailer down the ramp, one after another */}
+                  <g className="lb-wfmote out">
+                    <rect className="lb-wfpar" x="386" y="194" width="20" height="16" rx="2" />
+                    <path className="lb-wfpartape" d="M396 194v16M386 202h20" />
                   </g>
-                  <g className="lb-wfrowl r2">
-                    <path className="lb-wfdl" d="M152 104h76" />
-                    <path className="lb-wfdl" d="M268 104h42" strokeOpacity=".55" />
+                  <g className="lb-wfmote out p2">
+                    <rect className="lb-wfpar" x="412" y="194" width="20" height="16" rx="2" />
+                    <path className="lb-wfpartape" d="M422 194v16M412 202h20" />
                   </g>
-                  <g className="lb-wfrowl r3">
-                    <path className="lb-wfdl" d="M152 124h84" />
-                    <path className="lb-wfdl a" d="M268 124h56" strokeWidth="3.2" />
+                  <g className="lb-wfmote out p3">
+                    <rect className="lb-wfpar" x="438" y="194" width="20" height="16" rx="2" />
+                    <path className="lb-wfpartape" d="M448 194v16M438 202h20" />
                   </g>
-                  <path className="lb-wfdl a" d="M152 152h172" strokeWidth="2" strokeOpacity=".7" />
-                  {/* POD chip */}
-                  <rect x="366" y="196" width="82" height="30" rx="15" fill="rgba(242,101,34,.14)" stroke="rgba(242,101,34,.8)" strokeWidth="1.4" />
-                  <path className="lb-wfcheck" d="M380 211l5.5 5.5L395 207" />
-                  <text x="404" y="216" className="lb-wfpaidt" fontSize="11">POD</text>
-                  {/* PAID stamp */}
-                  <g className="lb-wfpaid">
-                    <rect x="236" y="128" width="108" height="44" rx="4" fill="none" stroke="var(--lb-accent)" strokeWidth="3" transform="rotate(-9 290 150)" />
-                    <text x="290" y="157" textAnchor="middle" className="lb-wfpaidt" fontSize="19" transform="rotate(-9 290 150)">
-                      PAID
-                    </text>
-                  </g>
+                  {/* parked rig, cab first, rear open with an exit ramp */}
+                  <path d="M218 198v-34q0-6-6-6h-16q-13 0-17 11l-5.5 13v16Z" fill="#e4520d" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" strokeLinejoin="round" />
+                  <path d="M208 164h-13q-8 0-12 8l-3 7h28Z" fill="#fef3ee" opacity=".9" />
+                  <rect x="218" y="142" width="112" height="56" rx="3" fill="#f26522" fillOpacity=".92" stroke="rgba(13,11,8,.35)" strokeWidth="1.4" />
+                  <path d="M236 142v56M256 142v56M276 142v56M296 142v56" stroke="rgba(13,11,8,.28)" strokeWidth="2" fill="none" />
+                  <path className="lb-wframp" d="M330 198L354 212" />
+                  <circle cx="188" cy="203" r="9" fill="#1c1917" />
+                  <path d="M181.5 203h13M188 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
+                  <circle cx="292" cy="203" r="9" fill="#1c1917" />
+                  <path d="M285.5 203h13M292 196.5v13" stroke="#f26522" strokeWidth="2" strokeLinecap="round" fill="none" />
+                  <circle className="lb-wfpin" cx="150" cy="188" r="4" />
+                  <circle className="lb-wfping" cx="150" cy="188" r="8" />
+                  <circle className="lb-wfping p2" cx="422" cy="184" r="10" />
                 </svg>
               </div>
               <p className="lb-wfstep"><i>03</i>Settle</p>
