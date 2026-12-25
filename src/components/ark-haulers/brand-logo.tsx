@@ -160,18 +160,20 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           </g>
         </g>
 
-        {/* cab — lifted onto its wheel like the real rig: sloped nose, glass,
-            grille bars and a marker light */}
+        {/* cab — big reference cab: roof up at the letter tops, long raked
+            windshield to the nose, mirror stalk, grille bars, marker light */}
         <path
-          d="M206 35V14q0-4.5 4.5-4.5h17q13 0 17 10.5l7.5 12.5V35Z"
+          d="M205 36V11q0-4.5 4.5-4.5h15.5q12.5 0 18 9.5l5.5 8q3.5 5 3.5 6.5V36Z"
           fill={`url(#${uid}cab)`}
           stroke="#9b3809"
           strokeWidth="1"
           strokeLinejoin="round"
         />
-        <path d="M211 15h15.5q9.5 0 14 9.5l1.4 3.4H211Z" fill="#fef3ee" opacity=".92" />
-        <path d="M232 27.5h12.5M232 31h12.5" stroke="#832f08" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-        <circle className="lblg-beam" cx="248.5" cy="29.5" r="1.9" fill="#fac9b1" />
+        <path d="M210.5 10.5h13.5q9.5 0 14 7.5l3.8 5.8H210.5Z" fill="#fef3ee" opacity=".92" />
+        <path d="M234.5 11.5l6-3.8" stroke="#9b3809" strokeWidth="1.3" strokeLinecap="round" fill="none" />
+        <circle cx="241.5" cy="7.2" r="1" fill="#1c1917" />
+        <path d="M242 27h6.5M242 30.2h8" stroke="#832f08" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        <circle className="lblg-beam" cx="249" cy="28.5" r="1.8" fill="#fac9b1" />
       </g>
 
       {/* wheels — bolted straight to the letterforms (under the A, the K, the

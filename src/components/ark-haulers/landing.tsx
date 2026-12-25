@@ -161,7 +161,7 @@ const LB_CSS = `
   .lb-ftag{font-size:15px;max-width:none}
   .lb-fmono{display:flex;align-items:center;gap:10px;font-size:10px}
   .lb-fmono::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(242,101,34,.55),transparent)}
-  .lb-fcta{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lb-fcta{margin-top:24px;display:grid;grid-template-columns:1fr;gap:10px}
   .lb-fcta .lb-pill{width:100%;height:48px;font-size:11px}
   .lb-fh{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.55)}
   .lb-fh::before{content:'';width:14px;height:1.5px;background:var(--lb-accent);flex-shrink:0}
@@ -506,7 +506,6 @@ declare global {
 
 export function LandingPage() {
   const navigate = useAppStore((s) => s.navigate)
-  const enterPortal = () => navigate('login')
   const openCarrier = () => navigate('apply-carrier')
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -1142,6 +1141,27 @@ export function LandingPage() {
     }
     video.addEventListener('loadedmetadata', onLoadedMeta)
     disposeVideoListener = () => video.removeEventListener('loadedmetadata', onLoadedMeta)
+    // phones keep the decoder idle until a play gesture — a muted play/pause
+    // round-trip unlocks frame-accurate seeking so the scroll scrub renders
+    let videoUnlocked = false
+    const unlockVideo = () => {
+      if (videoUnlocked || !video.paused) return
+      const p = video.play()
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          videoUnlocked = true
+          video.pause()
+          video.currentTime = Math.max(0, Math.min(st.dur - 0.001, st.cur))
+        }).catch(() => {})
+      } else {
+        videoUnlocked = true
+        video.pause()
+      }
+    }
+    unlockVideo()
+    const onFirstGesture = () => unlockVideo()
+    window.addEventListener('touchstart', onFirstGesture, { passive: true })
+    window.addEventListener('scroll', onFirstGesture, { passive: true })
     document.fonts?.ready.then(() => {
       computeUnits()
       update(performance.now())
@@ -1152,6 +1172,8 @@ export function LandingPage() {
       cancelAnimationFrame(resizeRaf)
       window.clearTimeout(failsafe)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('touchstart', onFirstGesture)
+      window.removeEventListener('scroll', onFirstGesture)
       disposeVideoListener?.()
       ioIn.disconnect()
       ioOut.disconnect()
@@ -1257,16 +1279,6 @@ export function LandingPage() {
           >
             Haul with us
           </button>
-          <button
-            type="button"
-            className="lb-pill lb-ghost"
-            onClick={() => {
-              setMenuOpen(false)
-              enterPortal()
-            }}
-          >
-            Portal login
-          </button>
         </div>
       </div>
 
@@ -1306,37 +1318,6 @@ export function LandingPage() {
               <circle className="h-open" cx="1268" cy="594" r="4.5" />
               <path className="h-dim" d="M1259 328 H1277 M1259 415 H1277 M1259 502 H1277" />
             </svg>
-
-            {/* live HUD — top right */}
-            <div className="lb-hal" style={{ right: '4.5%', top: 'max(88px, 12.5%)', animationDelay: '1.55s' }}>
-              <p className="lb-halt">
-                <span className="lb-huddot" />
-                LIVE — M2 MOTORWAY
-              </p>
-              <p className="lb-hald">CAM 07 · 31.52°N 74.35°E</p>
-            </div>
-
-            {/* route waypoints */}
-            <div className="lb-hal lb-right hfx-m" style={{ right: '14%', top: '22.5%', animationDelay: '1.7s' }}>
-              <p className="lb-halt">
-                <i>01</i>PICKUP — LHE GATE 08:12
-              </p>
-              <p className="lb-hald">Sealed · BOL on file</p>
-            </div>
-            <div className="lb-hal lb-right hfx-m" style={{ right: '14%', top: '64.5%', animationDelay: '1.85s' }}>
-              <p className="lb-halt">
-                <i>02</i>POD SIGNED — ISB 15:47
-              </p>
-              <p className="lb-hald">Geofence · 14:32 UTC</p>
-            </div>
-
-            {/* rolling stock tag — bottom right, above the chips */}
-            <div className="lb-hal lb-right hfx-m" style={{ right: '4.5%', bottom: '92px', animationDelay: '2s' }}>
-              <p className="lb-halt">
-                <i>TRK 14-B</i>GPS LOCKED
-              </p>
-              <p className="lb-hald">62 km/h · Lane 2 · Axles 3</p>
-            </div>
           </div>
           <div className="lb-hinner">
             <div className="lb-hcopy" ref={copyRef}>
@@ -1359,7 +1340,7 @@ export function LandingPage() {
                 auditable record, from pickup to drop-off.
               </p>
               <div className="lb-btns">
-                <button type="button" className="lb-pill lb-fill lb-ent" onClick={enterPortal}>
+                <button type="button" className="lb-pill lb-fill lb-ent" onClick={openCarrier}>
                   Get a quote
                 </button>
                 <a className="lb-pill lb-ghost lb-ent" href="#services">
@@ -1750,9 +1731,6 @@ export function LandingPage() {
               <button type="button" className="lb-pill lb-fill" onClick={openCarrier}>
                 Haul with us
               </button>
-              <button type="button" className="lb-pill lb-ghost" onClick={enterPortal}>
-                Portal login
-              </button>
             </div>
           </div>
 
@@ -1773,7 +1751,6 @@ export function LandingPage() {
               <li><a href="#about">About Ark Haulers</a></li>
               <li><a href="#about">The numbers</a></li>
               <li><a href="#workflow">How it works</a></li>
-              <li><button type="button" onClick={enterPortal}>Portal login</button></li>
             </ul>
           </nav>
 
