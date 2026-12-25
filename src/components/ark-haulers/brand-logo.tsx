@@ -8,6 +8,10 @@
  * bolted straight to the letterforms (under the A, the K, the H and the S),
  * so the whole rig reads as a trailer made of type hauling itself down the road.
  *
+ * The viewBox is cropped tight to the artwork (252×47) so the type is the
+ * hero: the cap height fills over half the mark, which reads far bigger at
+ * nav sizes than the old 66-tall box with its dead space.
+ *
  * Pure SVG + CSS keyframes (zero JS per frame, GPU-composited):
  *  - rotating wheel rims + road dashes running under the rig (it drives)
  *  - a sheen sweep through the letterforms (the "video" moment)
@@ -37,7 +41,7 @@ export interface ArkHaulersLogoProps {
   className?: string
 }
 
-const MARK_RATIO = 252 / 66
+const MARK_RATIO = 252 / 47
 
 const LOGO_CSS = `
 .lblg{display:inline-flex;align-items:center;line-height:1}
@@ -67,6 +71,9 @@ const LOGO_CSS = `
 @keyframes lblg-beam{0%,100%{opacity:.3}50%{opacity:.95}}
 .lblg[data-static="true"] *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.lblg *{animation:none!important}}
+/* small screens: shrink the mark via the --lblg-h var (inline styles keep the
+   desktop height; the var override scales both dimensions proportionally) */
+@media (max-width:640px){.lblg{--lblg-h:29px}}
 `
 
 function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fillMode?: boolean }) {
@@ -78,7 +85,7 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
   // forward-leaning energy of a rig at speed
   return (
     <svg
-      viewBox="0 0 252 66"
+      viewBox="0 0 252 47"
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
       focusable="false"
@@ -105,7 +112,7 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         </radialGradient>
         <clipPath id={`${uid}txt`}>
           <g transform="skewX(-6)">
-            <text className="lblg-marktxt" x="35" y="45" fontSize="30" letterSpacing="1.1">
+            <text className="lblg-marktxt" x="26" y="29" fontSize="35" letterSpacing=".6">
               ARK HAULERS
             </text>
           </g>
@@ -113,74 +120,74 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
       </defs>
 
       {/* speed streaks */}
-      <line className="lblg-streak" x1="4" y1="28" x2="27" y2="28" stroke={dash} strokeWidth="3.4" strokeLinecap="round" opacity="0" />
-      <line className="lblg-streak s2" x1="1" y1="35" x2="19" y2="35" stroke={streak} strokeWidth="3" strokeLinecap="round" opacity="0" />
-      <line className="lblg-streak s3" x1="6" y1="42" x2="28" y2="42" stroke={dash} strokeWidth="3.4" strokeLinecap="round" opacity="0" />
+      <line className="lblg-streak" x1="3" y1="12" x2="24" y2="12" stroke={dash} strokeWidth="3.2" strokeLinecap="round" opacity="0" />
+      <line className="lblg-streak s2" x1="1" y1="19" x2="15" y2="19" stroke={streak} strokeWidth="2.8" strokeLinecap="round" opacity="0" />
+      <line className="lblg-streak s3" x1="3" y1="26" x2="24" y2="26" stroke={dash} strokeWidth="3.2" strokeLinecap="round" opacity="0" />
 
       {/* glow + shadow under the rig */}
-      <ellipse cx="126" cy="57" rx="92" ry="6.5" fill={`url(#${uid}glow)`} />
-      <ellipse className="lblg-shadow" cx="126" cy="58" rx="82" ry="2.6" fill="#1c1917" opacity=".4" />
+      <ellipse cx="126" cy="40" rx="90" ry="5.5" fill={`url(#${uid}glow)`} />
+      <ellipse className="lblg-shadow" cx="126" cy="41.5" rx="80" ry="2.4" fill="#1c1917" opacity=".4" />
 
       <g className="lblg-truck">
         {/* the name IS the trailer: one row, ARK orange + HAULERS white/ink,
             wheels bolted straight to the letters, sheen through the glyphs */}
         <g transform="skewX(-6)">
-          <text className="lblg-marktxt" x="35" y="45" fill={`url(#${uid}tr)`} fontSize="30" letterSpacing="1.1">
+          <text className="lblg-marktxt" x="26" y="29" fill={`url(#${uid}tr)`} fontSize="35" letterSpacing=".6">
             ARK
             <tspan fill={haulers}>{' HAULERS'}</tspan>
           </text>
         </g>
         {/* sheen sweep through the letterforms */}
         <g clipPath={`url(#${uid}txt)`}>
-          <rect className="lblg-sweep" x="34" y="12" width="30" height="44" fill={`url(#${uid}sheen)`} />
+          <rect className="lblg-sweep" x="28" y="2" width="28" height="36" fill={`url(#${uid}sheen)`} />
         </g>
 
-        {/* cab */}
+        {/* cab — same shape as ever, recomposed for the tight 47-unit box */}
         <path
-          d="M200 52V20q0-5 5-5h20q16.5 0 21 13.5l4.5 11.5v12Z"
+          d="M205 43V17q0-5 5-5h18q14.5 0 18.5 11.5l5.5 12V43Z"
           fill={`url(#${uid}cab)`}
           stroke="#9b3809"
           strokeWidth="1"
           strokeLinejoin="round"
         />
-        <path d="M206 21h17q10.5 0 15.5 10.5l1.6 4H206Z" fill="#fef3ee" opacity=".92" />
-        <path d="M230 44h13M230 47.5h13" stroke="#832f08" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-        <circle className="lblg-beam" cx="246" cy="46" r="2.1" fill="#fac9b1" />
+        <path d="M210.5 16h15.5q9.5 0 14 9.5l1.4 3.2H210.5Z" fill="#fef3ee" opacity=".92" />
+        <path d="M233 36h12.5M233 39.5h12.5" stroke="#832f08" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        <circle className="lblg-beam" cx="248.5" cy="38" r="2" fill="#fac9b1" />
       </g>
 
       {/* wheels — bolted straight to the letterforms (under the A, the K, the
           H and the S of ARK HAULERS) + the cab wheel. cx values measured from
           the live glyphs (getStartPositionOfChar), skew-compensated at the
           baseline contact height */}
-      {[38, 69, 92, 181, 220].map((cx) => (
+      {[32, 66, 92, 192, 229].map((cx) => (
         <g key={cx}>
-          <circle cx={cx} cy="50" r="10" fill="#1c1917" />
-          <circle cx={cx} cy="50" r="9" fill="none" stroke="#0c0a09" strokeWidth="1.3" />
+          <circle cx={cx} cy="34" r="9" fill="#1c1917" />
+          <circle cx={cx} cy="34" r="8.1" fill="none" stroke="#0c0a09" strokeWidth="1.2" />
           <g className="lblg-rim">
-            <circle cx={cx} cy="50" r="5.7" fill="#f26522" />
+            <circle cx={cx} cy="34" r="5.2" fill="#f26522" />
             <path
-              d={`M${cx - 3.8} 50H${cx + 3.8}M${cx} 46.2v7.6M${cx - 2.7} 47.3l5.4 5.4M${cx - 2.7} 52.7l5.4-5.4`}
+              d={`M${cx - 3.4} 34H${cx + 3.4}M${cx} 30.6v6.8M${cx - 2.4} 31.6l4.8 4.8M${cx - 2.4} 36.4l4.8-4.8`}
               stroke="#832f08"
-              strokeWidth="1.5"
+              strokeWidth="1.4"
               strokeLinecap="round"
               fill="none"
             />
-            <circle cx={cx} cy="50" r="1.7" fill="#832f08" />
+            <circle cx={cx} cy="34" r="1.5" fill="#832f08" />
           </g>
         </g>
       ))}
 
       {/* road */}
-      <line x1="0" y1="60" x2="252" y2="60" stroke={roadLine} strokeWidth="1.4" />
+      <line x1="0" y1="43" x2="252" y2="43" stroke={roadLine} strokeWidth="1.3" />
       <line
         className="lblg-road"
         x1="0"
-        y1="60"
+        y1="43"
         x2="252"
-        y2="60"
+        y2="43"
         stroke={dash}
-        strokeWidth="2.8"
-        strokeDasharray="10 16"
+        strokeWidth="2.6"
+        strokeDasharray="9 14"
         strokeLinecap="round"
         opacity=".85"
       />
@@ -228,7 +235,10 @@ export const ArkHaulersLogo = memo(function ArkHaulersLogo({
       style={{ gap: height * 0.16, ['--lblg-accent' as string]: '#f26522' }}
     >
       <style dangerouslySetInnerHTML={{ __html: LOGO_CSS }} />
-      <span style={{ display: 'block', height, width: height * MARK_RATIO }} aria-hidden="true">
+      <span
+        style={{ display: 'block', height: `var(--lblg-h, ${height}px)`, width: `calc(var(--lblg-h, ${height}px) * ${252 / 47})` }}
+        aria-hidden="true"
+      >
         <Mark uid={uid} tone={tone} />
       </span>
       {word && (

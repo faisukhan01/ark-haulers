@@ -1168,8 +1168,8 @@ export function LandingPage() {
           <a href="#contact">Contact</a>
         </nav>
         <div className="lb-navcta">
-          <button type="button" className="lb-navlogin lb-ent" ref={portalRef} onClick={enterPortal}>
-            Portal login
+          <button type="button" className="lb-navlogin lb-ent" ref={portalRef} onClick={openCarrier}>
+            Haul with us
           </button>
           <button
             type="button"
@@ -1235,20 +1235,20 @@ export function LandingPage() {
             className="lb-pill lb-fill"
             onClick={() => {
               setMenuOpen(false)
-              enterPortal()
+              openCarrier()
             }}
           >
-            Portal login
+            Haul with us
           </button>
           <button
             type="button"
             className="lb-pill lb-ghost"
             onClick={() => {
               setMenuOpen(false)
-              openCarrier()
+              enterPortal()
             }}
           >
-            Become a carrier
+            Portal login
           </button>
         </div>
       </div>
@@ -1730,11 +1730,11 @@ export function LandingPage() {
             </p>
             <p className="lb-fmono">LAHORE — ROTTERDAM — SANTOS</p>
             <div className="lb-fcta">
-              <button type="button" className="lb-pill lb-fill" onClick={enterPortal}>
-                Portal login
+              <button type="button" className="lb-pill lb-fill" onClick={openCarrier}>
+                Haul with us
               </button>
-              <button type="button" className="lb-pill lb-ghost" onClick={openCarrier}>
-                Become a carrier
+              <button type="button" className="lb-pill lb-ghost" onClick={enterPortal}>
+                Portal login
               </button>
             </div>
           </div>
