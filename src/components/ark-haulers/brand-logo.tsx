@@ -142,24 +142,43 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           <rect className="lblg-sweep" x="28" y="2" width="28" height="36" fill={`url(#${uid}sheen)`} />
         </g>
 
-        {/* cab — same shape as ever, recomposed for the tight 47-unit box */}
+        {/* cab wheel — drawn before the body so the shell covers its top and
+            the tire peeks out below, like a real axle (no tire-over-cab paint) */}
+        <g>
+          <circle cx="229" cy="34" r="9" fill="#1c1917" />
+          <circle cx="229" cy="34" r="8.1" fill="none" stroke="#0c0a09" strokeWidth="1.2" />
+          <g className="lblg-rim">
+            <circle cx="229" cy="34" r="5.2" fill="#f26522" />
+            <path
+              d="M225.6 34H232.4M229 30.6v6.8M226.6 31.6l4.8 4.8M226.6 36.4l4.8-4.8"
+              stroke="#832f08"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <circle cx="229" cy="34" r="1.5" fill="#832f08" />
+          </g>
+        </g>
+
+        {/* cab — lifted onto its wheel like the real rig: sloped nose, glass,
+            grille bars and a marker light */}
         <path
-          d="M205 43V17q0-5 5-5h18q14.5 0 18.5 11.5l5.5 12V43Z"
+          d="M206 35V14q0-4.5 4.5-4.5h17q13 0 17 10.5l7.5 12.5V35Z"
           fill={`url(#${uid}cab)`}
           stroke="#9b3809"
           strokeWidth="1"
           strokeLinejoin="round"
         />
-        <path d="M210.5 16h15.5q9.5 0 14 9.5l1.4 3.2H210.5Z" fill="#fef3ee" opacity=".92" />
-        <path d="M233 36h12.5M233 39.5h12.5" stroke="#832f08" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-        <circle className="lblg-beam" cx="248.5" cy="38" r="2" fill="#fac9b1" />
+        <path d="M211 15h15.5q9.5 0 14 9.5l1.4 3.4H211Z" fill="#fef3ee" opacity=".92" />
+        <path d="M232 27.5h12.5M232 31h12.5" stroke="#832f08" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+        <circle className="lblg-beam" cx="248.5" cy="29.5" r="1.9" fill="#fac9b1" />
       </g>
 
       {/* wheels — bolted straight to the letterforms (under the A, the K, the
-          H and the S of ARK HAULERS) + the cab wheel. cx values measured from
-          the live glyphs (getStartPositionOfChar), skew-compensated at the
-          baseline contact height */}
-      {[32, 66, 92, 192, 229].map((cx) => (
+          H and the S of ARK HAULERS); the cab wheel lives with the cab above.
+          cx values measured from the live glyphs (getStartPositionOfChar),
+          skew-compensated at the baseline contact height */}
+      {[32, 66, 92, 192].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="34" r="9" fill="#1c1917" />
           <circle cx={cx} cy="34" r="8.1" fill="none" stroke="#0c0a09" strokeWidth="1.2" />

@@ -70,12 +70,12 @@ const LB_CSS = `
 .lb-burger.lb-open span:nth-child(2){opacity:0}
 .lb-burger.lb-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media (max-width:900px){
-  .lb-nav{height:64px;padding:0 16px 0 18px;gap:14px}
+  .lb-nav{height:64px;padding:0 24px 0 18px;gap:14px}
   .lb-nav.lb-scrolled{height:56px}
   .lb-navlinks{display:none}
   .lb-burger{display:inline-flex}
-  .lb-navlogin{height:36px;padding:0 16px;font-size:10.5px}
-  #lb-root .lb-navlogin{height:36px;padding:0 16px;font-size:10.5px}
+  /* the CTA lives inside the burger menu on phones — keep the bar to logo + toggle */
+  #lb-root .lb-navlogin{display:none}
 }
 
 /* ---------- mobile menu ---------- */
@@ -154,10 +154,23 @@ const LB_CSS = `
   .lb-fwrap{grid-template-columns:1fr 1fr;gap:44px;padding:64px 22px 0}
   .lb-fbrand{grid-column:1/-1}
 }
-@media (max-width:560px){
-  .lb-fwrap{grid-template-columns:1fr;gap:36px}
-  .lb-fbar{flex-direction:column;align-items:flex-start;gap:8px}
-  .lb-fgiant{font-size:12vw}
+@media (max-width:700px){
+  .lb-fwrap{grid-template-columns:1fr 1fr;gap:40px 26px;padding:60px 22px 0}
+  .lb-fbrand{grid-column:1/-1}
+  .lb-fbrand .lblg{--lblg-h:34px;margin-bottom:20px}
+  .lb-ftag{font-size:15px;max-width:none}
+  .lb-fmono{display:flex;align-items:center;gap:10px;font-size:10px}
+  .lb-fmono::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(242,101,34,.55),transparent)}
+  .lb-fcta{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .lb-fcta .lb-pill{width:100%;height:48px;font-size:11px}
+  .lb-fh{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.55)}
+  .lb-fh::before{content:'';width:14px;height:1.5px;background:var(--lb-accent);flex-shrink:0}
+  .lb-fl{margin-top:14px;gap:0}
+  #lb-root .lb-fl a,#lb-root .lb-fl button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.72)}
+  #lb-root .lb-fl a::after,#lb-root .lb-fl button::after{content:'→';font-family:var(--font-mono),ui-monospace,monospace;font-size:11px;color:rgba(242,101,34,.7)}
+  .lb-fcol:last-child{grid-column:1/-1}
+  .lb-fgiant{font-size:15vw;bottom:-.04em;-webkit-text-stroke:1px rgba(242,101,34,.22)}
+  .lb-fbar{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ---------- about / statement sheet ---------- */
@@ -642,8 +655,8 @@ export function LandingPage() {
       st.stripW = strip.scrollWidth
       st.lettersW = letters.offsetWidth
       st.trackTop = track.getBoundingClientRect().top + window.scrollY
-      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * 0.66
-      st.trackH = (1 + 0.9 + B) * st.vh
+      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * (st.hp ? 0.55 : 0.66)
+      st.trackH = (1 + (st.hp ? 0.68 : 0.9) + B) * st.vh
       track.style.height = `${st.trackH}px`
       measureCards()
       // start parked off-screen right (matches r = 0 state)
@@ -957,7 +970,7 @@ export function LandingPage() {
 
       // services scrub (skipped entirely while the scene is out of view)
       const trackTop = st.trackTop
-      const A = 0.9
+      const A = st.hp ? 0.68 : 0.9
       const trackInView =
         scrollY + vh > trackTop - 0.25 * vh && scrollY < trackTop + st.trackH + 0.25 * vh
       // progress hairline parks itself while the scene is off-screen
@@ -968,7 +981,7 @@ export function LandingPage() {
 
       // aesthetic labeling: cheap class toggles — shot detection follows the
       // (lerped) video time, the master switch gates the whole annotation layer
-      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * 0.66
+      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * (st.hp ? 0.55 : 0.66)
       const qAnn = clamp01((scrollY - trackTop) / (A * vh))
       const rAnn = clamp01((scrollY - trackTop - A * vh) / (Bv0 * vh))
       const annOn = trackInView && qAnn > 0.015 && rAnn < 0.045
@@ -1029,7 +1042,11 @@ export function LandingPage() {
       // the giant letters pre-drift during the approach so something is always
       // in motion; the strip stays parked (its white headline would be invisible
       // on the white footage and its amber accent would clip at the edge)
-      const stripX = vw - r * (st.stripW + 0.45 * vw)
+      // on phones the strip shares the dark band with the footage phase, so
+      // the lead rides in during the video scrub — no empty stretch below
+      const stripX = st.hp
+        ? vw - q * 0.55 * vw - r * (st.stripW + 0.45 * vw)
+        : vw - r * (st.stripW + 0.45 * vw)
       strip.style.transform = `translate3d(${stripX}px,0,0)`
       const lettersX = vw - q * 0.2 * vw - r * (st.lettersW + vw)
       letters.style.transform = `translate3d(${lettersX}px,0,0)`

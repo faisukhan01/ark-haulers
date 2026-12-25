@@ -296,8 +296,8 @@ export function CarrierApplyView() {
       {/* chrome */}
       <header className="lba-head lba-ent" style={{ animationDelay: '0.05s' }}>
         <ArkHaulersLogo height={44} tone="ink" />
-        <button type="button" className="lba-back" onClick={() => navigate('dashboard')}>
-          <span aria-hidden="true">&larr;</span> Back to sign in
+        <button type="button" className="lba-back" onClick={() => navigate('landing')}>
+          <span aria-hidden="true">&larr;</span> Back to site
         </button>
       </header>
 
