@@ -105,7 +105,7 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         </radialGradient>
         <clipPath id={`${uid}txt`}>
           <g transform="skewX(-6)">
-            <text className="lblg-marktxt" x="31" y="46" fontSize="31" letterSpacing=".8">
+            <text className="lblg-marktxt" x="35" y="45" fontSize="30" letterSpacing="1.1">
               ARK HAULERS
             </text>
           </g>
@@ -113,9 +113,9 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
       </defs>
 
       {/* speed streaks */}
-      <line className="lblg-streak" x1="2" y1="28" x2="25" y2="28" stroke={dash} strokeWidth="3.4" strokeLinecap="round" opacity="0" />
-      <line className="lblg-streak s2" x1="1" y1="35" x2="17" y2="35" stroke={streak} strokeWidth="3" strokeLinecap="round" opacity="0" />
-      <line className="lblg-streak s3" x1="4" y1="42" x2="25" y2="42" stroke={dash} strokeWidth="3.4" strokeLinecap="round" opacity="0" />
+      <line className="lblg-streak" x1="4" y1="28" x2="27" y2="28" stroke={dash} strokeWidth="3.4" strokeLinecap="round" opacity="0" />
+      <line className="lblg-streak s2" x1="1" y1="35" x2="19" y2="35" stroke={streak} strokeWidth="3" strokeLinecap="round" opacity="0" />
+      <line className="lblg-streak s3" x1="6" y1="42" x2="28" y2="42" stroke={dash} strokeWidth="3.4" strokeLinecap="round" opacity="0" />
 
       {/* glow + shadow under the rig */}
       <ellipse cx="126" cy="57" rx="92" ry="6.5" fill={`url(#${uid}glow)`} />
@@ -125,7 +125,7 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         {/* the name IS the trailer: one row, ARK orange + HAULERS white/ink,
             wheels bolted straight to the letters, sheen through the glyphs */}
         <g transform="skewX(-6)">
-          <text className="lblg-marktxt" x="31" y="46" fill={`url(#${uid}tr)`} fontSize="31" letterSpacing=".8">
+          <text className="lblg-marktxt" x="35" y="45" fill={`url(#${uid}tr)`} fontSize="30" letterSpacing="1.1">
             ARK
             <tspan fill={haulers}>{' HAULERS'}</tspan>
           </text>
@@ -135,26 +135,24 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           <rect className="lblg-sweep" x="34" y="12" width="30" height="44" fill={`url(#${uid}sheen)`} />
         </g>
 
-        {/* cab — slim, like the reference */}
-        <g transform="translate(54 0) scale(.79 1)">
-          <path
-            d="M200 52V20q0-5 5-5h20q16.5 0 21 13.5l4.5 11.5v12Z"
-            fill={`url(#${uid}cab)`}
-            stroke="#9b3809"
-            strokeWidth="1.3"
-            strokeLinejoin="round"
-          />
-          <path d="M206 21h17q10.5 0 15.5 10.5l1.6 4H206Z" fill="#fef3ee" opacity=".92" />
-          <path d="M230 44h13M230 47.5h13" stroke="#832f08" strokeWidth="2" strokeLinecap="round" fill="none" />
-          <circle className="lblg-beam" cx="246" cy="46" r="2.1" fill="#fac9b1" />
-        </g>
+        {/* cab */}
+        <path
+          d="M200 52V20q0-5 5-5h20q16.5 0 21 13.5l4.5 11.5v12Z"
+          fill={`url(#${uid}cab)`}
+          stroke="#9b3809"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <path d="M206 21h17q10.5 0 15.5 10.5l1.6 4H206Z" fill="#fef3ee" opacity=".92" />
+        <path d="M230 44h13M230 47.5h13" stroke="#832f08" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+        <circle className="lblg-beam" cx="246" cy="46" r="2.1" fill="#fac9b1" />
       </g>
 
       {/* wheels — bolted straight to the letterforms (under the A, the K, the
           H and the S of ARK HAULERS) + the cab wheel. cx values measured from
           the live glyphs (getStartPositionOfChar), skew-compensated at the
           baseline contact height */}
-      {[34, 65, 88, 178, 232].map((cx) => (
+      {[38, 69, 92, 181, 220].map((cx) => (
         <g key={cx}>
           <circle cx={cx} cy="50" r="10" fill="#1c1917" />
           <circle cx={cx} cy="50" r="9" fill="none" stroke="#0c0a09" strokeWidth="1.3" />
