@@ -101,8 +101,8 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           <stop offset="0" stopColor="#e4520d" />
           <stop offset="1" stopColor="#bd440b" />
         </linearGradient>
-        <radialGradient id={`${uid}cabg`} cx=".3" cy=".24" r=".95">
-          <stop offset="0" stopColor="#ff9a55" stopOpacity=".58" />
+        <radialGradient id={`${uid}cabg`} cx=".3" cy=".1" r="1.05">
+          <stop offset="0" stopColor="#ff9a55" stopOpacity=".55" />
           <stop offset=".5" stopColor="#ff9a55" stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${uid}sheen`} x1="0" y1="0" x2="1" y2="0">
@@ -164,13 +164,14 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
           </g>
         </g>
 
-        {/* cab — premium aero sleeper per the reference: leaning back panel,
-            sculpted roof fairing with a layer line, steep straight windshield
-            rake with a fat tinted glass mass + reflection streak, side window
-            on the DLO, tall rounded front with LED slash + layered grille
-            (chrome surround), beltline and swage creases, metallic gloss */}
+        {/* cab — full-scale aero sleeper per the reference: the roof fairing
+            rises ABOVE the letter cap tops (peak ≈ 1.1× cap height above the
+            baseline), arched layered fairing with an edge highlight, steep
+            windshield rake with a big tinted glass mass + reflection streak,
+            side window on the DLO, tall aero nose with LED slash, layered
+            grille (chrome surround), dark bumper lip, skirt, creases, gloss */}
         <path
-          d="M205.5 36L206.9 13.4Q207.8 11 209.6 10.7L216.2 8.55C219 8.2 222.4 8.2 225.2 8.7 228 9.2 230.6 10 232.6 11.1L241.3 17.7C244 19.9 246.4 22.3 247.9 24.3 248.9 25.9 249.4 27.8 249.4 29.4 249.4 31.8 248.7 33.6 246.6 34.4 245.5 34.8 244.2 35 243.2 35.05L243 36H205.5Z"
+          d="M205 37.5L205.9 14.5Q206.4 10.4 209.5 9.9C211.8 8.2 215.2 3.6 218.5 1.9 219.3 1.55 220.8 1.45 222.3 1.7 226 2.3 229.5 3.5 232.5 5.9C236 8.6 239.5 12 243 16.2C246 19.8 248.3 22.6 249.8 25.2 250.9 27.6 251.4 30 251.3 31.8 251.1 34.2 250 35.8 247.6 36.5 246.5 36.8 245.2 37 244.2 37.2L205 37.5Z"
           fill={`url(#${uid}cab)`}
           stroke="#9b3809"
           strokeWidth="1"
@@ -178,27 +179,27 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         />
         {/* metallic gloss — soft highlight across the upper shell */}
         <path
-          d="M205.5 36L206.9 13.4Q207.8 11 209.6 10.7L216.2 8.55C219 8.2 222.4 8.2 225.2 8.7 228 9.2 230.6 10 232.6 11.1L241.3 17.7C244 19.9 246.4 22.3 247.9 24.3 248.9 25.9 249.4 27.8 249.4 29.4 249.4 31.8 248.7 33.6 246.6 34.4 245.5 34.8 244.2 35 243.2 35.05L243 36H205.5Z"
+          d="M205 37.5L205.9 14.5Q206.4 10.4 209.5 9.9C211.8 8.2 215.2 3.6 218.5 1.9 219.3 1.55 220.8 1.45 222.3 1.7 226 2.3 229.5 3.5 232.5 5.9C236 8.6 239.5 12 243 16.2C246 19.8 248.3 22.6 249.8 25.2 250.9 27.6 251.4 30 251.3 31.8 251.1 34.2 250 35.8 247.6 36.5 246.5 36.8 245.2 37 244.2 37.2L205 37.5Z"
           fill={`url(#${uid}cabg)`}
         />
         {/* layered roof fairing — second layer line under the shell edge */}
         <path
-          d="M209.8 12.4L215.6 10.35C218.2 10 221.2 10 223.8 10.45 226.4 10.9 228.8 11.7 230.8 12.9 232 13.6 232.9 14.4 233.6 15.4"
+          d="M210.4 12.2C213 8.6 216.2 5.2 219.6 3.9 220.9 3.65 222.1 3.7 223.3 4 226.5 4.9 229.7 6.3 232.5 8"
           stroke="rgba(0,0,0,.3)"
           strokeWidth=".9"
           strokeLinecap="round"
           fill="none"
         />
         {/* lower skirt / chassis shadow */}
-        <path d="M205.5 33.6H236.6C239.8 33.6 241.4 34.4 242.4 36H205.5Z" fill="#201a14" opacity=".9" />
-        {/* windshield — fat tinted mass sweeping down the rake */}
+        <path d="M205 34.6H236C240 34.6 241.8 35.7 242.8 37.4H205Z" fill="#201a14" opacity=".9" />
+        {/* windshield — big tinted mass sweeping down the steep rake */}
         <path
-          d="M230.9 11.5 240.8 17.9C243.2 20.2 245.4 22.6 246.9 25L243.8 25.9 233.2 15C232.4 13.8 231.5 12.5 230.9 11.5Z"
+          d="M233.6 8.2 241.4 15.9C243.6 18.4 245.5 21.2 246.9 23.9L244 24.8 234.8 13.2C233.9 11.5 233.6 9.8 233.6 8.2Z"
           fill="#16181d"
         />
         {/* glass reflection streak */}
         <path
-          d="M236 15.2C238.4 16.9 240.6 19.3 242.4 21.9"
+          d="M236.4 12C238.6 14 240.6 16.4 242.2 18.8"
           stroke="rgba(215,232,255,.42)"
           strokeWidth=".8"
           strokeLinecap="round"
@@ -206,12 +207,14 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         />
         {/* side window behind the A-pillar */}
         <path
-          d="M219.8 11.9C222.6 11.6 225.2 12.1 227.4 13.3L229 19.9C229.1 20.4 228.8 20.7 228.3 20.7L220 20.7C219.5 17.8 219.5 14.8 219.8 11.9Z"
+          d="M219.8 7.6C222.8 7.3 225.6 8 228 9.5 229.3 10.4 230 11.7 230.4 13.4L230.9 18H220.2C219.5 14.5 219.4 11 219.8 7.6Z"
           fill="#16181d"
         />
+        {/* A-pillar highlight */}
+        <path d="M233.2 8.6 234.3 13.6" stroke="rgba(255,255,255,.28)" strokeWidth=".7" strokeLinecap="round" fill="none" />
         {/* beltline crease toward the nose */}
         <path
-          d="M229.6 21.4C233.8 21.8 238 23.3 241.8 25.7"
+          d="M231.4 18.6C235.8 19 240.2 20.7 244.2 23.3"
           stroke="rgba(0,0,0,.26)"
           strokeWidth=".8"
           strokeLinecap="round"
@@ -219,41 +222,49 @@ function Mark({ uid, tone, fillMode }: { uid: string; tone: 'ink' | 'bright'; fi
         />
         {/* lower swage line */}
         <path
-          d="M229.2 30.9C233.4 31.6 237.8 32.7 241.6 34.2"
+          d="M230.8 29.5C235.4 30.2 240 31.4 244.2 33"
           stroke="rgba(0,0,0,.22)"
           strokeWidth=".8"
           strokeLinecap="round"
           fill="none"
         />
-        {/* LED headlight — sharp slash at the nose */}
-        <path className="lblg-beam" d="M246.8 25.7 248.3 26.4 249.1 27.7 248.8 28.5 247.4 27.9 246.4 26.7Z" fill="#ffedd6" />
+        {/* LED headlight — sharp slash at the nose corner */}
+        <path className="lblg-beam" d="M246.6 24.3 248.2 25.1 249.4 26.6 249.1 27.4 247.7 26.8 246.3 25.5Z" fill="#ffedd6" />
         {/* layered grille with chrome surround */}
         <path
-          d="M243.7 26.8C246.2 27.5 248.2 29.1 249.1 31.2L248.9 33.3C248.1 34.2 246.7 34.6 245.2 34.4C244.3 32.2 243.7 29.5 243.7 26.8Z"
+          d="M244.6 25.6C247.5 26.4 249.9 28.3 251 30.8L250.7 33.3C249.7 34.4 247.7 34.85 245.6 34.55C244.5 31.9 244.2 28.7 244.6 25.6Z"
           fill="#17130f"
-          stroke="rgba(255,214,190,.28)"
-          strokeWidth=".6"
+          stroke="rgba(255,214,190,.3)"
+          strokeWidth=".7"
         />
         <path
-          d="M245.1 28.4C246.6 28.9 247.9 29.8 248.8 31.1M245 30.4C246.2 30.9 247.3 31.8 248.2 33M245.2 32.3C245.9 32.7 246.6 33.3 247.2 34"
+          d="M246.2 27.5C248 28.1 249.5 29.1 250.5 30.5M246 29.4C247.6 30 249 31 250.1 32.3M246 31.3C247.4 31.8 248.7 32.7 249.7 33.9M246.2 33.1C247 33.4 247.8 33.9 248.5 34.5"
           stroke="rgba(255,238,222,.36)"
           strokeWidth=".9"
           strokeLinecap="round"
           fill="none"
         />
-        {/* door seam */}
-        <path d="M230.4 21.5C230.3 25.6 230.2 30.2 230 34.2" stroke="rgba(0,0,0,.32)" strokeWidth=".9" fill="none" />
-        {/* gloss highlight along the roof */}
+        {/* dark bumper lip */}
         <path
-          d="M210 10.2L215.8 9.05C218.6 8.7 221.8 8.7 224.6 9.15 227.2 9.6 229.6 10.3 231.5 11.3"
-          stroke="rgba(255,255,255,.4)"
-          strokeWidth=".9"
+          d="M244.4 35.4C246.8 35.9 249.2 35.4 250.6 34.2"
+          stroke="#1b1611"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          fill="none"
+        />
+        {/* door seam */}
+        <path d="M231.6 19C231.5 24.5 231.4 30.5 231.2 35.5" stroke="rgba(0,0,0,.32)" strokeWidth=".9" fill="none" />
+        {/* bright edge highlight along the fairing + roof */}
+        <path
+          d="M210.3 9.4C212.3 7.9 215.6 3.9 218.7 2.35 219.7 2.1 221 2.05 222.2 2.25 225.6 2.85 228.9 4.1 231.7 6.3"
+          stroke="rgba(255,255,255,.5)"
+          strokeWidth="1"
           strokeLinecap="round"
           fill="none"
         />
         {/* mirror at the windshield header */}
-        <path d="M230.2 10.2 232.6 8.9" stroke="#9b3809" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-        <circle cx="233.2" cy="8.5" r="1.05" fill="#171310" />
+        <path d="M233 6.4 235.6 3.8" stroke="#9b3809" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+        <circle cx="236.3" cy="3.1" r="1.2" fill="#171310" />
       </g>
 
       {/* wheels — bolted straight to the letterforms (under the A, the K, the
