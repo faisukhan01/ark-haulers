@@ -585,6 +585,7 @@ export function LandingPage() {
       heroH: 0,
       trackTop: 0,
       trackH: 0,
+      sweepTravel: 0,
       stripW: 0,
       lettersW: 0,
       dur: 4.04,
@@ -654,7 +655,15 @@ export function LandingPage() {
       st.stripW = strip.scrollWidth
       st.lettersW = letters.offsetWidth
       st.trackTop = track.getBoundingClientRect().top + window.scrollY
-      const B = ((st.stripW + 0.45 * st.vw) / st.vw) * (st.hp ? 0.55 : 0.66)
+      // sweep travel: on phones the run ends with the last service card
+      // parked just inside the band (left padding) instead of exiting the
+      // screen — otherwise the empty dark band scrolls past between the
+      // final card and the footer (the mobile blank-space report)
+      const lastLeft = cardRefs.current.length
+        ? cardRefs.current[cardRefs.current.length - 1].offsetLeft
+        : st.stripW
+      st.sweepTravel = st.hp ? 0.45 * st.vw - 22 + lastLeft : st.stripW + 0.45 * st.vw
+      const B = (st.sweepTravel / st.vw) * (st.hp ? 0.55 : 0.66)
       st.trackH = (1 + (st.hp ? 0.68 : 0.9) + B) * st.vh
       track.style.height = `${st.trackH}px`
       measureCards()
@@ -980,7 +989,7 @@ export function LandingPage() {
 
       // aesthetic labeling: cheap class toggles — shot detection follows the
       // (lerped) video time, the master switch gates the whole annotation layer
-      const Bv0 = ((st.stripW + 0.45 * vw) / vw) * (st.hp ? 0.55 : 0.66)
+      const Bv0 = (st.sweepTravel / vw) * (st.hp ? 0.55 : 0.66)
       const qAnn = clamp01((scrollY - trackTop) / (A * vh))
       const rAnn = clamp01((scrollY - trackTop - A * vh) / (Bv0 * vh))
       const annOn = trackInView && qAnn > 0.015 && rAnn < 0.045
@@ -1044,7 +1053,7 @@ export function LandingPage() {
       // on phones the strip shares the dark band with the footage phase, so
       // the lead rides in during the video scrub — no empty stretch below
       const stripX = st.hp
-        ? vw - q * 0.55 * vw - r * (st.stripW + 0.45 * vw)
+        ? vw - q * 0.55 * vw - r * st.sweepTravel
         : vw - r * (st.stripW + 0.45 * vw)
       strip.style.transform = `translate3d(${stripX}px,0,0)`
       const lettersX = vw - q * 0.2 * vw - r * (st.lettersW + vw)
